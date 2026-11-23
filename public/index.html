@@ -4,6 +4,7 @@
   <meta charset='UTF-8'>
   <meta name='viewport' content='width=device-width, initial-scale=1.0'>
   <title>Nadi - Sistem Pelayanan Medis Rumah Sakit</title>
+  <link rel='icon' href='/favicon.ico' sizes='any'>
   <link rel='stylesheet' href='/css/style.css'>
   <style>
     :root {
@@ -47,9 +48,10 @@
       border-radius: var(--radius-md);
       color: var(--accent);
     }
-    .brand-mark svg {
-      width: 24px;
-      height: 24px;
+    .brand-mark img {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
     }
     .brand-name {
       font-size: 1.35rem;
@@ -236,9 +238,7 @@
     <header class='brand-panel'>
       <div class='brand-lockup'>
         <span class='brand-mark' aria-hidden='true'>
-          <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round' focusable='false'>
-            <polyline points='22 12 18 12 15 21 9 3 6 12 2 12'/>
-          </svg>
+          <img src='/favicon.ico' alt='' width='32' height='32'>
         </span>
         <span class='brand-name'>NADI</span>
       </div>

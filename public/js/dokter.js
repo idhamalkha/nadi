@@ -109,16 +109,24 @@ function switchSubTab(subTab) {
   }
 }
 
+// Kelompok radio di form diagnosis: baca dan isi nilainya lewat nama kelompok.
+function ambilRadio(nama) {
+  const terpilih = document.querySelector(`input[name="${nama}"]:checked`);
+  return terpilih ? terpilih.value : '';
+}
+
+function setRadio(nama, nilai) {
+  document.querySelectorAll(`input[name="${nama}"]`).forEach((el) => { el.checked = el.value === nilai; });
+}
+
 function toggleAlergiInput() {
-  const sel = document.getElementById('diag-status-alergi');
   const grp = document.getElementById('group-alergi-detail');
-  if (grp) grp.style.display = sel.value === 'Ada' ? 'block' : 'none';
+  if (grp) grp.hidden = ambilRadio('diag-status-alergi') !== 'Ada';
 }
 
 function togglePantanganInput() {
-  const sel = document.getElementById('diag-status-pantangan');
   const grp = document.getElementById('group-pantangan-detail');
-  if (grp) grp.style.display = sel.value === 'Ada' ? 'block' : 'none';
+  if (grp) grp.hidden = ambilRadio('diag-status-pantangan') !== 'Ada';
 }
 
 // ==================== ALERT HELPERS ====================
@@ -154,12 +162,14 @@ async function muatAntreanDokter() {
     // Perbarui KPI
     updateDokterKPI(semuaKunjungan);
 
-    if (semuaKunjungan.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; color: var(--slate-500); padding: 2.5rem;">Tidak ada pasien terjadwal hari ini.</td></tr>';
+    // Pasien yang sudah selesai diperiksa keluar dari antrean; KPI tetap menghitung semuanya.
+    const antrean = semuaKunjungan.filter((k) => ['Terdaftar', 'Dalam Pemeriksaan'].includes(k.status));
+    if (antrean.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; color: var(--slate-500); padding: 2.5rem;">' + (semuaKunjungan.length ? 'Semua pasien hari ini sudah diperiksa.' : 'Tidak ada pasien terjadwal hari ini.') + '</td></tr>';
       return;
     }
 
-    tbody.innerHTML = semuaKunjungan.map((k) => {
+    tbody.innerHTML = antrean.map((k) => {
       let badgeClass = 'badge-terdaftar';
       if (k.status === 'Dalam Pemeriksaan') badgeClass = 'badge-pemeriksaan';
       if (k.status === 'Selesai Diagnosis') badgeClass = 'badge-selesai-diag';
@@ -344,11 +354,11 @@ async function muatDataKlinis(kunjunganId) {
     if (diagnosisData) {
       document.getElementById('diag-utama').value = diagnosisData.diagnosis_utama || '';
       document.getElementById('diag-icd10').value = diagnosisData.kode_icd10 || '';
-      document.getElementById('diag-status-alergi').value = diagnosisData.status_alergi || 'Belum diketahui';
+      setRadio('diag-status-alergi', diagnosisData.status_alergi || 'Belum diketahui');
       document.getElementById('diag-alergi-detail').value = diagnosisData.alergi || '';
-      document.getElementById('diag-status-pantangan').value = diagnosisData.status_pantangan || 'Tidak ada';
+      setRadio('diag-status-pantangan', diagnosisData.status_pantangan || 'Tidak ada');
       document.getElementById('diag-pantangan-detail').value = diagnosisData.pantangan || '';
-      document.getElementById('diag-tekstur').value = diagnosisData.tekstur || '';
+      setRadio('diag-tekstur', diagnosisData.tekstur || '');
       document.getElementById('diag-kalori-manual').value = diagnosisData.kalori_manual || '';
 
       const diagBadge = document.getElementById('badge-status-diag');
@@ -407,11 +417,11 @@ function getDiagnosisPayload() {
   return {
     diagnosis_utama: document.getElementById('diag-utama').value,
     kode_icd10: document.getElementById('diag-icd10').value || null,
-    status_alergi: document.getElementById('diag-status-alergi').value,
+    status_alergi: ambilRadio('diag-status-alergi') || 'Belum diketahui',
     alergi: document.getElementById('diag-alergi-detail').value || null,
-    status_pantangan: document.getElementById('diag-status-pantangan').value,
+    status_pantangan: ambilRadio('diag-status-pantangan') || 'Tidak ada',
     pantangan: document.getElementById('diag-pantangan-detail').value || null,
-    tekstur: document.getElementById('diag-tekstur').value || null,
+    tekstur: ambilRadio('diag-tekstur') || null,
     kalori_manual: kaloriManualRaw ? parseInt(kaloriManualRaw, 10) : null,
   };
 }
@@ -604,15 +614,15 @@ function isiDataPratinjauCetak() {
   const icd = document.getElementById('diag-icd10')?.value;
   document.getElementById('prev-icd').innerText = icd ? `(${icd})` : '';
 
-  const alergiStatus = document.getElementById('diag-status-alergi')?.value;
+  const alergiStatus = ambilRadio('diag-status-alergi');
   const alergiDetail = document.getElementById('diag-alergi-detail')?.value;
   document.getElementById('prev-alergi').innerText = alergiStatus === 'Ada' ? alergiDetail : (alergiStatus || 'Tidak ada');
 
-  const pantanganStatus = document.getElementById('diag-status-pantangan')?.value;
+  const pantanganStatus = ambilRadio('diag-status-pantangan');
   const pantanganDetail = document.getElementById('diag-pantangan-detail')?.value;
   document.getElementById('prev-pantangan').innerText = pantanganStatus === 'Ada' ? pantanganDetail : (pantanganStatus || 'Tidak ada');
 
-  document.getElementById('prev-tekstur').innerText = document.getElementById('diag-tekstur')?.value || 'Biasa';
+  document.getElementById('prev-tekstur').innerText = ambilRadio('diag-tekstur') || 'Biasa';
   document.getElementById('prev-pengobatan').innerText = document.getElementById('rm-pengobatan')?.value || '-';
   document.getElementById('prev-rencana').innerText = document.getElementById('rm-rencana')?.value || 'Kontrol poli 3 hari ke depan bila keluhan berlanjut';
 
