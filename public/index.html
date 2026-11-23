@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang='id'>
+<head>
+  <meta charset='UTF-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+  <title>Nadi - Sistem Pelayanan Medis Rumah Sakit</title>
+  <link rel='stylesheet' href='/css/style.css'>
+  <style>
+    :root {
+      --accent: #0284c7;
+    }
+    body {
+      min-height: 100vh;
+      background: var(--slate-50);
+      color: var(--slate-900);
+    }
+    .login-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+
+    .brand-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 2.5rem;
+      padding: clamp(2rem, 5vw, 4.5rem);
+      background: linear-gradient(165deg, var(--navy-900) 0%, var(--navy-950) 100%);
+      color: #ffffff;
+      overflow: hidden;
+    }
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      background: var(--navy-800);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius-md);
+      color: var(--accent);
+    }
+    .brand-mark svg {
+      width: 24px;
+      height: 24px;
+    }
+    .brand-name {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      line-height: 1;
+    }
+    .pulse-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+    }
+    .pulse-trace {
+      display: block;
+      width: 100%;
+      height: auto;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%);
+    }
+    .pulse-track,
+    .pulse-line {
+      fill: none;
+      stroke: var(--accent);
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .pulse-track {
+      stroke-width: 2;
+      opacity: 0.22;
+    }
+    /* pathLength="1" on the path lets the draw-on use offsets from 1 to 0 at any rendered size */
+    .pulse-line {
+      stroke-width: 3;
+      stroke-dasharray: 1 2;
+      animation: pulse-draw 2.6s cubic-bezier(0.4, 0, 0.2, 1) both;
+    }
+    @keyframes pulse-draw {
+      from { stroke-dashoffset: 1; }
+      to { stroke-dashoffset: 0; }
+    }
+    .brand-statement {
+      max-width: 20ch;
+      font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+      font-weight: 300;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+
+    .form-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+      padding: clamp(2rem, 5vw, 4.5rem);
+      background: var(--slate-50);
+    }
+    .form-panel main {
+      width: 100%;
+      max-width: 24rem;
+      margin: auto;
+    }
+    .login-title {
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--navy-900);
+    }
+    .login-lead {
+      margin-top: 0.6rem;
+      font-size: 0.95rem;
+      color: var(--slate-600);
+    }
+    .login-form {
+      margin-top: 2rem;
+    }
+    .login-form .form-group {
+      margin-bottom: 1.1rem;
+    }
+    .login-form .form-label {
+      cursor: pointer;
+      font-size: 0.85rem;
+      color: var(--slate-700);
+    }
+    .login-form .form-control {
+      height: 3rem;
+      padding: 0 0.9rem;
+      font-size: 1rem;
+      border-color: var(--slate-500);
+      border-radius: var(--radius-md);
+    }
+    .login-form .form-control:hover {
+      border-color: var(--slate-700);
+    }
+    .login-form .form-control:focus-visible {
+      border-color: var(--accent);
+      box-shadow: none;
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    #login-error[hidden] {
+      display: none;
+    }
+    .login-form .login-submit {
+      width: 100%;
+      height: 3rem;
+      margin-top: 0.5rem;
+      font-size: 0.95rem;
+      letter-spacing: 0.01em;
+      background: var(--navy-900);
+      border-color: var(--navy-900);
+      border-radius: var(--radius-md);
+    }
+    .login-form .login-submit:hover {
+      background: var(--navy-700);
+      border-color: var(--navy-700);
+    }
+    .login-form .login-submit:active {
+      background: var(--navy-950);
+      border-color: var(--navy-950);
+    }
+    .login-form .login-submit:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+    .login-form .login-submit:disabled {
+      background: var(--navy-700);
+      border-color: var(--navy-700);
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+    .login-help {
+      margin-top: 1.25rem;
+      font-size: 0.8125rem;
+      color: var(--slate-600);
+    }
+    .form-foot {
+      width: 100%;
+      max-width: 24rem;
+      margin: 0 auto;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--slate-200);
+      font-size: 0.8125rem;
+      line-height: 1.55;
+      color: var(--slate-600);
+    }
+    .form-foot strong {
+      color: var(--slate-800);
+      font-weight: 600;
+    }
+
+    @media (max-width: 880px) {
+      .login-shell {
+        grid-template-columns: minmax(0, 1fr);
+        min-height: 0;
+      }
+      .brand-panel {
+        gap: 1.25rem;
+        padding: 1.5rem;
+      }
+      .brand-statement {
+        max-width: none;
+        font-size: 1.1rem;
+        font-weight: 400;
+      }
+      .form-panel {
+        gap: 2rem;
+        padding: 2rem 1.5rem;
+      }
+      .form-panel main,
+      .form-foot {
+        margin: 0;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pulse-line {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class='login-shell'>
+    <header class='brand-panel'>
+      <div class='brand-lockup'>
+        <span class='brand-mark' aria-hidden='true'>
+          <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round' focusable='false'>
+            <polyline points='22 12 18 12 15 21 9 3 6 12 2 12'/>
+          </svg>
+        </span>
+        <span class='brand-name'>NADI</span>
+      </div>
+
+      <div class='pulse-wrap'>
+        <svg class='pulse-trace' viewBox='0 0 1000 160' width='1000' height='160' aria-hidden='true' focusable='false'>
+          <path class='pulse-track' d='M0,80 H100 C108,66 122,66 130,80 H146 L152,88 L162,18 L174,102 L180,80 H200 C212,60 236,60 248,80 H400 C408,66 422,66 430,80 H446 L452,88 L462,18 L474,102 L480,80 H500 C512,60 536,60 548,80 H700 C708,66 722,66 730,80 H746 L752,88 L762,18 L774,102 L780,80 H800 C812,60 836,60 848,80 H1000'/>
+          <path class='pulse-line' pathLength='1' d='M0,80 H100 C108,66 122,66 130,80 H146 L152,88 L162,18 L174,102 L180,80 H200 C212,60 236,60 248,80 H400 C408,66 422,66 430,80 H446 L452,88 L462,18 L474,102 L480,80 H500 C512,60 536,60 548,80 H700 C708,66 722,66 730,80 H746 L752,88 L762,18 L774,102 L780,80 H800 C812,60 836,60 848,80 H1000'/>
+        </svg>
+      </div>
+
+      <p class='brand-statement'>Sistem Pelayanan Klinis &amp; Rekam Medis Rumah Sakit</p>
+    </header>
+
+    <div class='form-panel'>
+      <main>
+        <h1 class='login-title'>Masuk</h1>
+        <p class='login-lead'>Gunakan akun aktif dengan peran Perawat atau Dokter.</p>
+
+        <form class='login-form' id='login-form'>
+          <div class='form-group'>
+            <label class='form-label' for='login-username'>Username atau email</label>
+            <input class='form-control' id='login-username' name='username' type='text'
+              autocomplete='username' autocapitalize='none' spellcheck='false' required autofocus>
+          </div>
+          <div class='form-group'>
+            <label class='form-label' for='login-password'>Password</label>
+            <input class='form-control' id='login-password' name='password' type='password'
+              autocomplete='current-password' required>
+          </div>
+          <div id='login-error' class='alert alert-danger' role='alert' hidden></div>
+          <button class='btn btn-primary login-submit' id='login-submit' type='submit'>Masuk ke Nadi</button>
+        </form>
+
+        <p class='login-help'>Akun NutriCare dengan peran lain tidak dapat masuk ke Nadi.</p>
+      </main>
+
+      <footer class='form-foot'>
+        <strong>2 Aplikasi 1 Database Bersama</strong>: terhubung ke sistem NutriCare untuk koordinasi pemenuhan diet klinis pasien rawat inap.
+      </footer>
+    </div>
+  </div>
+
+  <script src='/js/api.js'></script>
+  <script>
+    const loginForm = document.getElementById('login-form');
+    const loginError = document.getElementById('login-error');
+    const loginSubmit = document.getElementById('login-submit');
+
+    loginForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      loginError.hidden = true;
+      loginSubmit.disabled = true;
+      loginSubmit.textContent = 'Memverifikasi akun...';
+
+      const username = loginForm.elements.username.value.trim();
+      const password = loginForm.elements.password.value;
+
+      try {
+        const result = await API.post('/api/auth/login', { username, password });
+        if (!result || !result.user || !result.token) {
+          throw new Error('Respons login tidak lengkap.');
+        }
+
+        API.setAuth(result.user.role, result.token);
+        window.location.href = result.user.role === 'perawat'
+          ? '/pages/perawat.html'
+          : '/pages/dokter.html';
+      } catch (error) {
+        loginError.textContent = error.message || 'Login gagal. Periksa kembali username dan password.';
+        loginError.hidden = false;
+        loginForm.elements.password.value = '';
+        loginForm.elements.password.focus();
+      } finally {
+        loginSubmit.disabled = false;
+        loginSubmit.textContent = 'Masuk ke Nadi';
+      }
+    });
+  </script>
+</body>
+</html>

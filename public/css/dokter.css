@@ -1,0 +1,110 @@
+/* Portal Dokter: form diagnosis medis.
+   Design Read: form klinis untuk dokter, kolom berlatar abu lembut dengan label kecil di atas (acuan dari pemilik), ENERGY 1 / RHYTHM 2 / MOTION 1.
+   Alasan: kolom tanpa garis tepi tebal membuat form terasa ringan, dua kolom memendekkan form, dan pilihan 2 sampai 4 opsi memakai kontrol segmented agar semua opsi terlihat tanpa membuka dropdown.
+   Motion: hanya transisi warna 120ms saat hover dan fokus, dimatikan di prefers-reduced-motion. */
+
+.dx-form { display: grid; gap: 1.75rem; }
+.dx-form [hidden] { display: none; }
+
+.dx-section { display: grid; gap: 1rem; }
+.dx-section + .dx-section { padding-top: 1.5rem; border-top: 1px solid var(--slate-200); }
+.dx-section-title { font-size: 0.95rem; font-weight: 700; color: var(--navy-900); }
+.dx-section-desc { margin-top: 0.15rem; font-size: 0.8rem; color: var(--slate-600); }
+
+.dx-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.25rem; }
+.dx-grid-main { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.dx-full { grid-column: 1 / -1; }
+
+.dx-field { display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; }
+.dx-label { font-size: 0.8rem; font-weight: 600; color: var(--slate-700); }
+.dx-label .required { color: var(--danger); margin-left: 2px; }
+.dx-hint { font-size: 0.75rem; color: var(--slate-600); }
+
+/* Isian teks: latar abu lembut, garis tepi muncul saat hover, putih dengan tepi biru saat fokus */
+.dx-form .form-control {
+  min-height: 44px;
+  padding: 0.6rem 0.85rem;
+  background: var(--slate-100);
+  border: 1px solid transparent;
+  border-radius: var(--radius-lg);
+  color: var(--slate-900);
+  box-shadow: none;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+.dx-form textarea.form-control { min-height: 0; resize: vertical; }
+.dx-form .form-control::placeholder { color: var(--slate-600); opacity: 1; }
+.dx-form .form-control:hover { border-color: var(--slate-300); }
+.dx-form .form-control:focus,
+.dx-form .form-control:focus-visible { background: #ffffff; border-color: var(--primary); box-shadow: none; }
+
+/* Kontrol segmented: satu kelompok radio, semua opsi terlihat sekaligus */
+.dx-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-self: flex-start;
+  max-width: 100%;
+  gap: 2px;
+  padding: 2px;
+  background: var(--slate-100);
+  border-radius: var(--radius-lg);
+}
+.dx-seg label { position: relative; display: block; margin: 0; }
+.dx-seg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.dx-seg span {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1rem;
+  border-radius: var(--radius-md);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--slate-700);
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+.dx-seg label:hover input:not(:checked) + span { background: var(--slate-200); color: var(--slate-900); }
+.dx-seg input:checked + span { background: #ffffff; color: var(--primary-text); box-shadow: inset 0 0 0 1px var(--primary); }
+.dx-seg input:focus-visible + span { outline: 2px solid var(--primary); outline-offset: 2px; }
+/* Alergi yang ada adalah peringatan klinis, jadi satu-satunya pilihan yang berwarna merah */
+.dx-seg-alert input[value="Ada"]:checked + span { color: var(--danger-text); box-shadow: inset 0 0 0 1px var(--pulse-crimson); }
+
+/* Pilihan tunggal bergambar teks: tekstur makanan */
+.dx-choice { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.dx-choice label { position: relative; display: block; margin: 0; }
+.dx-choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.dx-choice-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-height: 44px;
+  padding: 0.7rem 0.9rem;
+  background: var(--slate-100);
+  border: 1px solid transparent;
+  border-radius: var(--radius-lg);
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+.dx-choice-name { font-size: 0.875rem; font-weight: 700; color: var(--slate-900); }
+.dx-choice-hint { font-size: 0.75rem; color: var(--slate-600); }
+.dx-choice label:hover input:not(:checked) + .dx-choice-card { border-color: var(--slate-300); }
+.dx-choice input:checked + .dx-choice-card { background: var(--primary-subtle); border-color: var(--primary); }
+.dx-choice input:focus-visible + .dx-choice-card { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+.dx-note {
+  padding: 0.75rem 1rem;
+  background: var(--slate-100);
+  border-radius: var(--radius-lg);
+  font-size: 0.8rem;
+  color: var(--slate-700);
+}
+.dx-note strong { color: var(--slate-900); }
+
+.dx-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.75rem; }
+.dx-actions .btn { min-height: 44px; padding-inline: 1.25rem; }
+
+@media (max-width: 640px) {
+  .dx-grid, .dx-grid-main, .dx-choice { grid-template-columns: minmax(0, 1fr); }
+  .dx-actions .btn { flex: 1 1 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dx-form .form-control, .dx-seg span, .dx-choice-card { transition: none; }
+}

@@ -1,0 +1,1335 @@
+/* ==========================================================================
+   NADI: Sistem Informasi Pelayanan Medis Rumah Sakit (EHR)
+   Desain Klinis Profesional & Bebas AI-Slop (Anti-Slop Design Direction)
+   ========================================================================== */
+
+:root {
+  /* Palet Warna Klinis Nadi */
+  --navy-950: #08101e;
+  --navy-900: #0c192c;
+  --navy-800: #13243d;
+  --navy-700: #1e3557;
+  --navy-600: #2d4c78;
+  
+  --primary: #0369a1;
+  --primary-hover: #075985;
+  --primary-subtle: #e0f2fe;
+  --primary-text: #075985;
+  
+  --pulse-crimson: #e11d48;
+  --pulse-subtle: #ffe4e6;
+  
+  --success: #15803d;
+  --success-subtle: #dcfce7;
+  --success-text: #166534;
+  
+  --warning: #b45309;
+  --warning-subtle: #fef3c7;
+  --warning-text: #92400e;
+  
+  --danger: #b91c1c;
+  --danger-subtle: #fee2e2;
+  --danger-text: #991b1b;
+  
+  --purple: #6d28d9;
+  --purple-subtle: #ede9fe;
+  --purple-text: #5b21b6;
+  
+  /* Slate Grayscale */
+  --slate-50: #f8fafc;
+  --slate-100: #f1f5f9;
+  --slate-200: #e2e8f0;
+  --slate-300: #cbd5e1;
+  --slate-400: #94a3b8;
+  --slate-500: #64748b;
+  --slate-600: #475569;
+  --slate-700: #334155;
+  --slate-800: #1e293b;
+  --slate-900: #0f172a;
+  
+  /* Dimensi & UI Tokens */
+  --sidebar-w: 260px;
+  --topbar-h: 64px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  
+  --border-light: 1px solid var(--slate-200);
+  --border-dark: 1px solid var(--navy-700);
+  --shadow-card: 0 1px 3px 0 rgba(15, 23, 42, 0.05), 0 1px 2px -1px rgba(15, 23, 42, 0.05);
+}
+
+/* Reset Dasar */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Plus Jakarta Sans", Helvetica, Arial, sans-serif;
+  background-color: var(--slate-50);
+  color: var(--slate-900);
+  line-height: 1.5;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Tipografi Angka Medis */
+.medical-num, code, .font-mono {
+  font-family: ui-monospace, "SF Mono", Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-feature-settings: "tnum";
+}
+
+/* ==========================================================================
+   STRUKTUR SHELL & SIDEBAR
+   ========================================================================== */
+
+.app-shell,
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: var(--sidebar-w);
+  background-color: var(--navy-900);
+  color: var(--slate-300);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 100;
+  border-right: 1px solid var(--navy-800);
+}
+
+.sidebar-header {
+  padding: 1.25rem 1.25rem 1rem 1.25rem;
+  border-bottom: 1px solid var(--navy-800);
+}
+
+.brand-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: #ffffff;
+}
+
+.brand-logo-mark {
+  width: 38px;
+  height: 38px;
+  background: var(--navy-800);
+  border: 1px solid var(--primary);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.brand-logo-mark svg {
+  width: 22px;
+  height: 22px;
+  stroke: var(--primary);
+}
+
+.brand-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.brand-sub {
+  font-size: 0.7rem;
+  color: var(--slate-400);
+  letter-spacing: 0.02em;
+}
+
+.sidebar-date {
+  font-size: 0.75rem;
+  color: var(--slate-400);
+  padding: 0.5rem 1.25rem;
+  background: rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--navy-800);
+}
+
+.sidebar-nav {
+  flex: 1;
+  padding: 1rem 0;
+  overflow-y: auto;
+}
+
+.nav-group-title {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--slate-500);
+  padding: 0.6rem 1.25rem 0.3rem;
+  font-weight: 700;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 1.25rem;
+  color: var(--slate-300);
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all 0.15s ease;
+  border-left: 3px solid transparent;
+  cursor: pointer;
+  background: none;
+  border-top: none;
+  border-right: none;
+  border-bottom: none;
+  width: 100%;
+  text-align: left;
+}
+
+.nav-item:hover {
+  background-color: var(--navy-800);
+  color: #ffffff;
+}
+
+.nav-item.active {
+  background-color: var(--navy-700);
+  color: #ffffff;
+  border-left-color: var(--primary);
+  font-weight: 600;
+}
+
+.nav-item-content {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.nav-item svg {
+  width: 18px;
+  height: 18px;
+  opacity: 0.85;
+  flex-shrink: 0;
+}
+
+.nav-item.active svg {
+  opacity: 1;
+  stroke: var(--primary);
+}
+
+.nav-counter {
+  font-size: 0.72rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: var(--navy-800);
+  color: var(--slate-300);
+  font-weight: 600;
+}
+
+.nav-counter.alert {
+  background: var(--pulse-crimson);
+  color: #ffffff;
+}
+
+.sidebar-footer {
+  padding: 1rem 1.25rem;
+  border-top: 1px solid var(--navy-800);
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.user-profile-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.user-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  background: var(--navy-700);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  border: 1px solid var(--primary);
+}
+
+.user-info {
+  line-height: 1.2;
+  overflow: hidden;
+}
+
+.user-name {
+  font-size: 0.825rem;
+  font-weight: 600;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-role-badge {
+  display: inline-block;
+  font-size: 0.68rem;
+  color: var(--primary-subtle);
+  background: rgba(2, 132, 199, 0.25);
+  padding: 0.1rem 0.35rem;
+  border-radius: 3px;
+  margin-top: 0.15rem;
+}
+
+/* ==========================================================================
+   AREA KONTEN & TOPBAR
+   ========================================================================== */
+
+.main-content {
+  margin-left: var(--sidebar-w);
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  height: var(--topbar-h);
+  background-color: #ffffff;
+  border-bottom: var(--border-light);
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 80;
+}
+
+.breadcrumb-trail {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--slate-500);
+}
+
+.breadcrumb-trail strong {
+  color: var(--slate-900);
+  font-weight: 600;
+}
+
+.topbar-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+.page-title {
+  color: var(--slate-900);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.system-clock {
+  text-align: right;
+  line-height: 1.25;
+}
+
+.clock-time {
+  color: var(--slate-800);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.clock-date {
+  color: var(--slate-500);
+  font-size: 0.7rem;
+}
+
+.clinic-status-badge {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.65rem;
+  background: var(--slate-100);
+  border: 1px solid var(--slate-200);
+  color: var(--slate-700);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.clinic-status-badge .status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--success);
+}
+
+.page-body,
+.content-body {
+  padding: 1.5rem;
+  flex: 1;
+  max-width: 1440px;
+  width: 100%;
+}
+
+/* ==========================================================================
+   KOMPONEN DATA, TABEL & KARTU (ANTI-SLOP: HONEST DATA)
+   ========================================================================== */
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.kpi-stat,
+.kpi-card {
+  background: #ffffff;
+  border: var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.25rem;
+  box-shadow: var(--shadow-card);
+}
+
+.kpi-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--slate-500);
+  margin-bottom: 0.35rem;
+}
+
+.kpi-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--slate-900);
+  line-height: 1.1;
+  font-family: ui-monospace, Consolas, monospace;
+}
+
+.kpi-desc {
+  font-size: 0.75rem;
+  color: var(--slate-500);
+  margin-top: 0.35rem;
+}
+
+/* Card Container */
+.card {
+  background: #ffffff;
+  border: var(--border-light);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  margin-bottom: 1.5rem;
+}
+
+.card-header {
+  padding: 1rem 1.25rem;
+  border-bottom: var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background-color: #ffffff;
+}
+
+.card-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--slate-900);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.card-body {
+  padding: 1.25rem;
+}
+
+/* Tabel Data Klinis (Anti-Slop: Aligned & Rules, No Zebra Clutter) */
+.table-container {
+  overflow-x: auto;
+}
+
+.data-table, .table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  text-align: left;
+}
+
+.data-table th, .table th {
+  background-color: var(--slate-100);
+  color: var(--slate-700);
+  font-weight: 600;
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid var(--slate-300);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.data-table td, .table td {
+  padding: 0.75rem 0.85rem;
+  border-bottom: var(--border-light);
+  color: var(--slate-800);
+  vertical-align: middle;
+}
+
+.data-table tr:hover, .table tr:hover {
+  background-color: var(--slate-50);
+}
+
+.data-table td.actions, .table td.actions {
+  white-space: nowrap;
+  text-align: right;
+}
+
+/* Badges Status Klinis */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.badge-terdaftar, .badge-gray {
+  background: var(--slate-100);
+  color: var(--slate-700);
+  border: 1px solid var(--slate-300);
+}
+
+.badge-pemeriksaan, .badge-blue {
+  background: var(--primary-subtle);
+  color: var(--primary-text);
+  border: 1px solid #bae6fd;
+}
+
+.badge-menunggu-kamar, .badge-yellow {
+  background: var(--warning-subtle);
+  color: var(--warning-text);
+  border: 1px solid #fde68a;
+}
+
+.badge-dirawat, .badge-purple {
+  background: var(--purple-subtle);
+  color: var(--purple-text);
+  border: 1px solid #ddd6fe;
+}
+
+.badge-selesai, .badge-green {
+  background: var(--success-subtle);
+  color: var(--success-text);
+  border: 1px solid #bbf7d0;
+}
+
+.badge-pulang {
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+}
+
+.badge-dibatalkan, .badge-red {
+  background: var(--danger-subtle);
+  color: var(--danger-text);
+  border: 1px solid #fecaca;
+}
+
+/* ==========================================================================
+   TOMBOL & FORM INPUT KLINIS
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.15s ease;
+  line-height: 1.2;
+}
+
+.btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+
+.btn-secondary, .btn-outline {
+  background-color: var(--slate-100);
+  color: var(--slate-700);
+  border-color: var(--slate-300);
+}
+.btn-secondary:hover, .btn-outline:hover {
+  background-color: var(--slate-200);
+  color: var(--slate-900);
+}
+
+.btn-success {
+  background-color: var(--success);
+  color: #ffffff;
+  border-color: var(--success);
+}
+.btn-success:hover {
+  background-color: #14532d;
+}
+
+.btn-danger {
+  background-color: #ffffff;
+  color: var(--danger);
+  border-color: var(--danger);
+}
+.btn-danger:hover {
+  background-color: var(--danger-subtle);
+}
+
+.btn-sm {
+  padding: 0.3rem 0.6rem;
+  font-size: 0.775rem;
+}
+
+/* Form Fields */
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--slate-700);
+  margin-bottom: 0.35rem;
+}
+
+.form-label .required {
+  color: var(--danger);
+  margin-left: 2px;
+}
+
+.form-control {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.85rem;
+  color: var(--slate-900);
+  background-color: #ffffff;
+  border: 1px solid var(--slate-300);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  outline: none;
+}
+
+.form-control:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.2);
+}
+
+.form-row, .grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.grid-clinical-workspace {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 1.25rem;
+}
+
+@media (max-width: 1024px) {
+  .grid-clinical-workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+.form-hint {
+  font-size: 0.725rem;
+  color: var(--slate-500);
+  margin-top: 0.3rem;
+}
+
+/* Alert Notification Banners */
+.alert {
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid transparent;
+}
+
+.alert-success {
+  background-color: var(--success-subtle);
+  border-color: #bbf7d0;
+  color: var(--success-text);
+}
+
+.alert-danger {
+  background-color: var(--danger-subtle);
+  border-color: #fecaca;
+  color: var(--danger-text);
+}
+
+.alert-warning {
+  background-color: var(--warning-subtle);
+  border-color: #fde68a;
+  color: var(--warning-text);
+}
+
+.alert-info {
+  background-color: var(--primary-subtle);
+  border-color: #bae6fd;
+  color: var(--primary-text);
+}
+
+/* Tanda Vital Strip */
+.vitals-summary-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 0.75rem;
+  background: var(--slate-50);
+  border: var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.vital-item {
+  line-height: 1.2;
+}
+
+.vital-name {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: var(--slate-500);
+  font-weight: 600;
+}
+
+.vital-val {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--slate-900);
+  font-family: ui-monospace, Consolas, monospace;
+}
+
+.vital-val small {
+  font-size: 0.72rem;
+  color: var(--slate-500);
+  font-weight: 400;
+  margin-left: 2px;
+}
+
+/* Modals */
+.modal-overlay, .modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.6);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  padding: 1rem;
+}
+
+.modal-overlay.show, .modal-backdrop.show {
+  display: flex;
+}
+
+.modal-dialog, .modal {
+  background: #ffffff;
+  border-radius: var(--radius-md);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  max-width: 640px;
+  width: 100%;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  border: var(--border-light);
+  overflow: hidden;
+}
+
+.modal-header {
+  padding: 1rem 1.25rem;
+  border-bottom: var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--slate-900);
+}
+
+.modal-body {
+  padding: 1.25rem;
+  overflow-y: auto;
+}
+
+.modal-footer {
+  padding: 0.85rem 1.25rem;
+  border-top: var(--border-light);
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  background: var(--slate-50);
+}
+
+/* ==========================================================================
+   FORMAT CETAK A4 RESUME MEDIS RESMI (Permenkes 24/2022)
+   ========================================================================== */
+
+.printable-a4 {
+  background: #ffffff;
+  padding: 30px;
+  border: 1px solid var(--slate-300);
+  border-radius: var(--radius-sm);
+  color: #000000;
+  font-family: "Times New Roman", Times, Georgia, serif;
+  line-height: 1.4;
+}
+
+.kop-surat, .print-header {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  border-bottom: 3px double #000000;
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.kop-logo {
+  width: 60px;
+  height: 60px;
+  border: 2px solid #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.5rem;
+}
+
+.kop-teks {
+  flex: 1;
+  text-align: center;
+}
+
+.kop-instansi {
+  font-size: 1.25rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.kop-alamat {
+  font-size: 0.8rem;
+  color: #333333;
+}
+
+.judul-dokumen {
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  text-decoration: underline;
+  margin-bottom: 1.25rem;
+}
+
+.tabel-rekam-medis {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+.tabel-rekam-medis th, .tabel-rekam-medis td {
+  border: 1px solid #666666;
+  padding: 6px 10px;
+  vertical-align: top;
+}
+
+.tabel-rekam-medis th {
+  background-color: #f0f0f0;
+  font-weight: 700;
+  width: 25%;
+}
+
+.ttd-block, .print-signatures {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 2rem;
+  page-break-inside: avoid;
+}
+
+.ttd-box, .print-sign-box {
+  width: 220px;
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+.ttd-space, .print-sign-space {
+  height: 65px;
+}
+
+.ttd-nama {
+  font-weight: 700;
+  border-bottom: 1px solid #000000;
+  display: inline-block;
+  padding-bottom: 2px;
+}
+
+.disclaimer-medis {
+  font-size: 0.7rem;
+  color: #666666;
+  font-style: italic;
+  border-top: 1px solid #cccccc;
+  padding-top: 0.5rem;
+  margin-top: 2rem;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .sidebar, .topbar, .no-print, .btn, .card-header button, .tabs, .nav-actions, .topbar-actions {
+    display: none !important;
+  }
+  .app-shell, .main-content {
+    margin: 0 !important;
+    padding: 0 !important;
+    display: block !important;
+  }
+  .page-body {
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+  .card {
+    border: none !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .printable-a4 {
+    border: none !important;
+    padding: 0 !important;
+    width: 100% !important;
+  }
+  @page {
+    size: A4;
+    margin: 15mm 20mm;
+  }
+}
+
+/* ==========================================================================
+   KOMPONEN KLINIS MODERN (STANDAR NHS EPR & EPIC CLINICAL SYSTEMS)
+   ========================================================================== */
+
+/* 1. Patient Clinical Banner (NHS Standard Header Pasien) */
+.clinical-patient-banner {
+  background: #ffffff;
+  border: 1px solid var(--slate-300);
+  border-left: 5px solid var(--primary);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+.patient-banner-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--slate-200);
+}
+
+.patient-identity {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.patient-name-large {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--navy-900);
+  letter-spacing: -0.3px;
+}
+
+.patient-meta-chips {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.775rem;
+  font-weight: 600;
+  background: var(--slate-100);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-sm);
+  color: var(--slate-700);
+}
+
+.meta-chip.chip-rm {
+  background: var(--navy-900);
+  color: #ffffff;
+  border-color: var(--navy-800);
+  font-family: ui-monospace, Consolas, monospace;
+}
+
+.meta-chip.chip-location {
+  background: var(--primary-subtle);
+  color: var(--primary-text);
+  border-color: #bae6fd;
+}
+
+/* Allergy Alert Pill (High Visibility Clinical Safety Standard) */
+.allergy-alert-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  background: #fee2e2;
+  border: 1px solid #f87171;
+  color: #991b1b;
+}
+
+.allergy-alert-pill.allergy-none {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #475569;
+}
+
+/* 2. Dual-Pane Clinical Split Workspace (Doctor SOAP) */
+.clinical-split-workspace {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.clinical-left-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.clinical-right-pane {
+  min-width: 0;
+}
+
+/* Anthropometry & Nutrition Status Card */
+.anthropometry-box {
+  background: var(--slate-50);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem;
+}
+
+.anthropometry-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.anthropo-stat {
+  background: #ffffff;
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.65rem;
+}
+
+.anthropo-stat .label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: var(--slate-500);
+  font-weight: 600;
+}
+
+.anthropo-stat .val {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--slate-900);
+  font-family: ui-monospace, Consolas, monospace;
+}
+
+.bmi-badge {
+  display: inline-block;
+  padding: 0.15rem 0.45rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  margin-top: 0.25rem;
+}
+
+.bmi-normal { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+.bmi-overweight { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+.bmi-obese { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+.bmi-underweight { background: #e0f2fe; color: #075985; border: 1px solid #bae6fd; }
+
+/* Calorie & Diet Calculation Live Bridge */
+.calorie-sync-card {
+  background: #ffffff;
+  border: 1px solid var(--slate-300);
+  border-top: 3px solid var(--navy-700);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem;
+}
+
+.calorie-number {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--navy-900);
+  font-family: ui-monospace, Consolas, monospace;
+  font-feature-settings: "tnum";
+}
+
+/* 3. Ward & Bed Floor Plan Visualizer (Kamar & Bed Management) */
+.ward-matrix {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.ward-room-group {
+  background: #ffffff;
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+}
+
+.ward-room-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 0.85rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--slate-200);
+}
+
+.ward-room-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--slate-900);
+}
+
+.ward-room-class {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.2rem 0.5rem;
+  background: var(--slate-100);
+  border-radius: var(--radius-sm);
+  color: var(--slate-600);
+}
+
+.bed-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.bed-card {
+  border: 1px solid var(--slate-300);
+  border-radius: var(--radius-sm);
+  padding: 1rem;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 140px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.bed-card:hover {
+  border-color: var(--primary);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+}
+
+.bed-card.occupied {
+  border-left: 4px solid var(--navy-900);
+  background: #f8fafc;
+}
+
+.bed-card.vacant {
+  border-left: 4px solid var(--success);
+}
+
+.bed-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.bed-number {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--slate-900);
+  font-family: ui-monospace, Consolas, monospace;
+}
+
+.bed-status-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.15rem 0.45rem;
+  border-radius: var(--radius-sm);
+  text-transform: uppercase;
+}
+
+.bed-status-badge.status-occupied {
+  background: var(--navy-900);
+  color: #ffffff;
+}
+
+.bed-status-badge.status-vacant {
+  background: var(--success-subtle);
+  color: var(--success-text);
+  border: 1px solid #86efac;
+}
+
+.bed-patient-info {
+  margin: 0.35rem 0 0.75rem 0;
+  font-size: 0.825rem;
+  line-height: 1.35;
+}
+
+.bed-patient-name {
+  font-weight: 700;
+  color: var(--slate-900);
+}
+
+.bed-patient-rm {
+  font-size: 0.75rem;
+  color: var(--slate-500);
+  font-family: ui-monospace, Consolas, monospace;
+}
+
+.bed-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+
+/* 4. NEWS2 Physiological Alert Indicators */
+.vital-stat-block {
+  background: #ffffff;
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.65rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.vital-stat-block .stat-name {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--slate-500);
+  text-transform: uppercase;
+}
+
+.vital-stat-block .stat-val {
+  font-size: 1.15rem;
+  font-weight: 800;
+  font-family: ui-monospace, Consolas, monospace;
+  color: var(--slate-900);
+}
+
+.vital-stat-block .stat-range {
+  font-size: 0.65rem;
+  color: var(--slate-400);
+}
+
+.vital-stat-block.alert-warning-vital {
+  background: #fefce8;
+  border-color: #fde047;
+}
+
+.vital-stat-block.alert-danger-vital {
+  background: #fef2f2;
+  border-color: #f87171;
+}
+
+/* Responsiveness Mobile / Tablet */
+@media (max-width: 1024px) {
+  .clinical-split-workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    position: static;
+    width: 100%;
+    height: auto;
+  }
+  .app-shell {
+    flex-direction: column;
+  }
+  .main-content {
+    margin-left: 0;
+  }
+  .kpi-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}

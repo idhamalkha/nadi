@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nadi - Portal Dokter Spesialis & Umum</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="/css/shell.css">
+  <link rel="stylesheet" href="/css/dokter.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== SIDEBAR DOKTER ==================== -->
+    <div class="shell-scrim" id="shell-scrim" aria-hidden="true"></div>
+    <aside class="sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <a href="/pages/dokter.html" class="brand-link" aria-label="Nadi Portal Dokter">
+        <div class="brand-logo-mark">
+          <img src="/favicon.ico" alt="" width="40" height="40">
+        </div>
+        <div>
+          <span class="brand-title">NADI</span>
+          <span class="brand-sub">Clinical Portal</span>
+        </div>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Menu Dokter">
+        <div class="nav-group-title">Pelayanan Klinis</div>
+        <button type="button" class="nav-item active" onclick="switchNav('dashboard')">
+          <div class="nav-item-content">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7"/>
+            <rect x="14" y="3" width="7" height="7"/>
+            <rect x="14" y="14" width="7" height="7"/>
+            <rect x="3" y="14" width="7" height="7"/>
+          </svg>
+          Dashboard Antrean
+          </div>
+        </button>
+        <button type="button" class="nav-item" onclick="switchNav('pemeriksaan')">
+          <div class="nav-item-content">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/>
+            <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/>
+            <circle cx="20" cy="10" r="2"/>
+          </svg>
+          Diagnosis & Rekam Medis
+          </div>
+        </button>
+
+        <div class="nav-group-title">Informasi & Rekam</div>
+        <button type="button" class="nav-item" onclick="switchNav('pasien')">
+          <div class="nav-item-content">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          Data Pasien (Read-Only)
+          </div>
+        </button>
+        <button type="button" class="nav-item" onclick="switchNav('cetak-rm')">
+          <div class="nav-item-content">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 6 2 18 2 18 9"/>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+            <rect x="6" y="14" width="12" height="8"/>
+          </svg>
+          Akses Cetak Resume Medis
+          </div>
+        </button>
+        <button type="button" class="nav-item" onclick="switchNav('jadwal')">
+          <div class="nav-item-content">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8" y1="2" x2="8" y2="6"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+          Daftar Booking Terjadwal
+          </div>
+        </button>
+
+      </nav>
+
+      <button type="button" class="nav-collapse" id="nav-collapse" aria-expanded="true" aria-label="Ciutkan menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2"/>
+          <path d="M9 3v18"/>
+          <path d="M16 9l-3 3 3 3"/>
+        </svg>
+        <span>Ciutkan menu</span>
+      </button>
+    </aside>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="main-content">
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-controls="app-sidebar" aria-expanded="false" aria-label="Buka menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+        <div class="topbar-left">
+          <div class="breadcrumb-trail">
+            <span>Nadi RS</span>
+            <span>/</span>
+            <span id="breadcrumb-current">Dashboard Antrean</span>
+          </div>
+          
+        </div>
+
+        <div class="topbar-actions">
+          <!-- TODO: aktifkan lonceng setelah fitur notifikasi tersedia. Sementara nonaktif dan berlabel "segera hadir". -->
+          <button type="button" class="topbar-icon-btn" id="notif-button" disabled title="Notifikasi: segera hadir" aria-label="Notifikasi, segera hadir">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+          </button>
+          <div class="user-menu" id="user-menu">
+            <button type="button" class="user-menu-trigger" id="user-menu-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="user-menu-panel">
+              <span class="user-avatar" aria-hidden="true">DR</span>
+              <span class="user-menu-text">
+                <span class="user-name" id="user-display">dr. Hendra Setiawan</span>
+                <span class="user-menu-role">Dokter Pemeriksa</span>
+              </span>
+              <svg class="user-menu-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </button>
+            <div class="user-menu-panel" id="user-menu-panel" role="menu" aria-label="Menu akun" hidden>
+              <button type="button" class="user-menu-item user-menu-item-plain" role="menuitem" onclick="switchNav('profil')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                  <circle cx="12" cy="7" r="4"/>
+                </svg>
+                Profil
+              </button>
+              <button type="button" class="user-menu-item user-menu-item-plain" role="menuitem" onclick="switchNav('pengaturan')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <line x1="4" y1="6" x2="20" y2="6"/>
+                  <line x1="4" y1="12" x2="20" y2="12"/>
+                  <line x1="4" y1="18" x2="20" y2="18"/>
+                  <circle cx="9" cy="6" r="2" fill="currentColor"/>
+                  <circle cx="15" cy="12" r="2" fill="currentColor"/>
+                  <circle cx="8" cy="18" r="2" fill="currentColor"/>
+                </svg>
+                Pengaturan
+              </button>
+              <div class="user-menu-sep" role="separator"></div>
+              <button type="button" class="user-menu-item" id="logout-button" role="menuitem">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                  <polyline points="16 17 21 12 16 7"/>
+                  <line x1="21" y1="12" x2="9" y2="12"/>
+                </svg>
+                Keluar
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- CONTENT BODY -->
+      <div class="content-body">
+        <div class="page-head">
+          <h1 class="page-title" id="section-title">Dashboard Antrean Dokter</h1>
+          <div class="page-head-meta">
+            <div class="system-clock">
+              <div class="clock-time font-mono" id="live-clock">--:--:-- WIB</div>
+              <div class="clock-date" id="live-date">Memuat tanggal...</div>
+            </div>
+            <div class="clinic-status-badge">
+              <span>Unit Poliklinik</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="main-alert"></div>
+
+        <!-- ==================== SECTION 1: DASHBOARD ==================== -->
+        <section id="section-dashboard" class="nav-section">
+          <!-- KPI CARDS -->
+          <div class="kpi-grid">
+            <div class="kpi-card info">
+              <div class="kpi-label">Total Antrean Hari Ini</div>
+              <div class="kpi-value" id="kpi-antrean-total">0</div>
+              <div class="kpi-desc">Pasien terdaftar dalam jadwal praktik</div>
+            </div>
+            <div class="kpi-card warning">
+              <div class="kpi-label">Menunggu Pemeriksaan</div>
+              <div class="kpi-value" id="kpi-antrean-tunggu">0</div>
+              <div class="kpi-desc">Pasien sudah hadir di poliklinik</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Sedang Diperiksa</div>
+              <div class="kpi-value" id="kpi-antrean-periksa">0</div>
+              <div class="kpi-desc">Sesi konsultasi medis aktif</div>
+            </div>
+            <div class="kpi-card success">
+              <div class="kpi-label">Selesai Diperiksa</div>
+              <div class="kpi-value" id="kpi-antrean-selesai">0</div>
+              <div class="kpi-desc">Diagnosis & rekam medis final</div>
+            </div>
+          </div>
+
+          <!-- ANTREAN HARI INI -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Daftar Antrean Pasien Hari Ini</div>
+                <div class="card-subtitle">Diurutkan berdasarkan slot waktu. Pasien yang sudah selesai diperiksa tidak ditampilkan di sini.</div>
+              </div>
+              <button class="btn btn-secondary btn-sm" onclick="muatAntreanDokter()">
+                🔄 Muat Ulang
+              </button>
+            </div>
+            <div class="card-body" style="padding: 0;">
+              <div class="table-container">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th style="width: 70px;">Antrean</th>
+                      <th style="width: 130px;">No. RM</th>
+                      <th>Nama Pasien</th>
+                      <th style="width: 100px;">Slot Waktu</th>
+                      <th style="width: 120px;">Fisik Awal</th>
+                      <th>Keluhan Awal</th>
+                      <th style="width: 140px;">Status</th>
+                      <th style="width: 120px; text-align: right;">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="antrean-dokter-body">
+                    <tr><td colspan="8" style="text-align: center; color: var(--slate-500); padding: 2.5rem;">Memuat antrean klinis...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SECTION 2: PEMERIKSAAN KLINIS ==================== -->
+        <section id="section-pemeriksaan" class="nav-section" style="display: none;">
+          <div id="area-kosong" class="card" style="text-align: center; padding: 4rem 2rem; color: var(--slate-500);">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">🩺</div>
+            <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--slate-800);">Belum Ada Pasien yang Dipilih</h3>
+            <p style="font-size: 0.9rem; margin-top: 0.5rem; max-width: 500px; margin-left: auto; margin-right: auto;">
+              Silakan kembali ke <strong>Dashboard Antrean</strong> dan klik tombol <strong>"Periksa Pasien"</strong> pada antrean untuk memulai konsultasi & pencatatan SOAP.
+            </p>
+            <button class="btn btn-primary" style="margin-top: 1.5rem;" onclick="switchNav('dashboard')">
+              Buka Dashboard Antrean
+            </button>
+          </div>
+
+          <div id="area-pemeriksaan" style="display: none;">
+            <!-- CLINICAL PATIENT BANNER (NHS EPR STANDARD) -->
+            <div class="clinical-patient-banner">
+              <div class="patient-banner-top">
+                <div class="patient-identity">
+                  <div class="patient-name-large" id="pasien-nama-aktif">-</div>
+                  <div class="patient-meta-chips">
+                    <span class="meta-chip chip-rm" id="pasien-rm-aktif">-</span>
+                    <span class="meta-chip" id="pasien-jk-aktif">-</span>
+                    <span class="meta-chip" id="pasien-usia-aktif">-</span>
+                    <span class="meta-chip" id="pasien-slot-aktif">-</span>
+                    <span class="badge" id="status-kunjungan-badge">Dalam Pemeriksaan</span>
+                  </div>
+                </div>
+                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                  <button class="btn btn-secondary btn-sm" onclick="cetakResumeMedis()">
+                    🖨️ Cetak Resume Medis A4
+                  </button>
+                  <button class="btn btn-success btn-sm" id="btn-selesai-sesi" onclick="selesaikanPemeriksaan()">
+                    ✅ Selesaikan Sesi (Final)
+                  </button>
+                </div>
+              </div>
+
+              <!-- SECONDARY CLINICAL BANNER ROW (ALLERGIES & SAFETY FLAGS) -->
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.75rem; flex-wrap: wrap; gap: 0.75rem;">
+                <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+                  <div id="allergy-alert-pill" class="allergy-alert-pill allergy-none">
+                    <span>🛡️ Riwayat Alergi:</span>
+                    <span id="pasien-alergi-banner">Tidak ada</span>
+                  </div>
+                  <div class="meta-chip chip-location" id="pasien-lokasi-banner">
+                    <span>🏥 Unit: Poliklinik Rawat Jalan</span>
+                  </div>
+                </div>
+                <div style="font-size: 0.75rem; color: var(--slate-500);">
+                  Dokter Penanggung Jawab: <strong style="color: var(--slate-800);" id="banner-dpjp-nama">dr. Hendra Setiawan</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- DUAL-PANE CLINICAL SPLIT WORKSPACE -->
+            <div class="clinical-split-workspace">
+              <!-- LEFT PANE: CLINICAL CONTEXT & VITALS -->
+              <div class="clinical-left-pane">
+                <!-- VITAL SIGNS CARD (NEWS2 STANDARD) -->
+                <div class="card">
+                  <div class="card-header" style="padding: 0.75rem 1rem;">
+                    <div class="card-title" style="font-size: 0.9rem;">
+                      🩺 Tanda Vital & Triase Perawat
+                    </div>
+                  </div>
+                  <div class="card-body" style="padding: 0.85rem;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
+                      <div class="vital-stat-block" id="vital-card-td">
+                        <span class="stat-name">Tekanan Darah</span>
+                        <span class="stat-val" id="disp-vital-td">-</span>
+                        <span class="stat-range">Normal: 90-120/60-80</span>
+                      </div>
+                      <div class="vital-stat-block" id="vital-card-nadi">
+                        <span class="stat-name">Nadi (HR)</span>
+                        <span class="stat-val" id="disp-vital-nadi">-</span>
+                        <span class="stat-range">Normal: 60-100 x/mnt</span>
+                      </div>
+                      <div class="vital-stat-block" id="vital-card-suhu">
+                        <span class="stat-name">Suhu Tubuh</span>
+                        <span class="stat-val" id="disp-vital-suhu">-</span>
+                        <span class="stat-range">Normal: 36.5-37.5 °C</span>
+                      </div>
+                      <div class="vital-stat-block" id="vital-card-rr">
+                        <span class="stat-name">Laju Nafas</span>
+                        <span class="stat-val" id="disp-vital-rr">-</span>
+                        <span class="stat-range">Normal: 12-20 x/mnt</span>
+                      </div>
+                      <div class="vital-stat-block" id="vital-card-spo2">
+                        <span class="stat-name">SpO2 Oksigen</span>
+                        <span class="stat-val" id="disp-vital-spo2">-</span>
+                        <span class="stat-range">Normal: ≥ 95%</span>
+                      </div>
+                      <div class="vital-stat-block" id="vital-card-nyeri">
+                        <span class="stat-name">Skala Nyeri</span>
+                        <span class="stat-val" id="disp-vital-nyeri">-</span>
+                        <span class="stat-range">Skala: 0-10</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ANTHROPOMETRY & NUTRICARE CALCULATION -->
+                <div class="card">
+                  <div class="card-header" style="padding: 0.75rem 1rem;">
+                    <div class="card-title" style="font-size: 0.9rem;">
+                      ⚖️ Antropometri & Kalkulasi Gizi
+                    </div>
+                  </div>
+                  <div class="card-body" style="padding: 0.85rem;">
+                    <div class="anthropometry-grid">
+                      <div class="anthropo-stat">
+                        <div class="label">Berat Badan</div>
+                        <div class="val"><span id="pasien-bb-aktif">-</span> <small>kg</small></div>
+                      </div>
+                      <div class="anthropo-stat">
+                        <div class="label">Tinggi Badan</div>
+                        <div class="val"><span id="pasien-tb-aktif">-</span> <small>cm</small></div>
+                      </div>
+                      <div class="anthropo-stat">
+                        <div class="label">Indeks Massa Tubuh</div>
+                        <div class="val" id="disp-bmi-val">-</div>
+                        <div id="disp-bmi-badge" class="bmi-badge bmi-normal">-</div>
+                      </div>
+                      <div class="anthropo-stat">
+                        <div class="label">Faktor Aktivitas</div>
+                        <div class="val" id="pasien-fa-aktif">-</div>
+                      </div>
+                    </div>
+
+                    <!-- Mifflin-St Jeor Preview Box -->
+                    <div class="calorie-sync-card" style="margin-top: 0.75rem;">
+                      <div style="font-size: 0.7rem; text-transform: uppercase; color: var(--slate-500); font-weight: 700;">
+                        Estimasi Kebutuhan Energi (Mifflin-St Jeor)
+                      </div>
+                      <div class="calorie-number" id="disp-kalori-est">~0 <span style="font-size: 0.85rem; font-weight: 600; color: var(--slate-500);">kkal/hari</span></div>
+                      <div style="font-size: 0.72rem; color: var(--slate-600); margin-top: 0.25rem;">
+                        ⚡ Nilai ini akan disinkronkan secara otomatis ke profil pasien <strong>NutriCare</strong> bila dirawat inap.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- KELUHAN AWAL CARD -->
+                <div class="card">
+                  <div class="card-header" style="padding: 0.75rem 1rem;">
+                    <div class="card-title" style="font-size: 0.9rem;">
+                      📝 Anamnesis Awal (Triase)
+                    </div>
+                  </div>
+                  <div class="card-body" style="padding: 0.85rem; font-size: 0.85rem; color: var(--slate-700);">
+                    <div id="pasien-keluhan-aktif">Tidak ada keluhan tercatat.</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- RIGHT PANE: ACTIVE CLINICAL ENCOUNTER (SOAP & DIAGNOSIS) -->
+              <div class="clinical-right-pane">
+                <!-- TABS PEMERIKSAAN -->
+                <div style="display: flex; gap: 0.5rem; border-bottom: 2px solid var(--slate-200); margin-bottom: 1.25rem;">
+                  <button class="btn btn-secondary" id="tab-btn-diag" style="border-bottom: 2px solid var(--primary); border-radius: var(--radius-md) var(--radius-md) 0 0;" onclick="switchSubTab('diagnosis')">
+                    🩺 1. Diagnosis Medis & Nutrisi
+                  </button>
+                  <button class="btn btn-secondary" id="tab-btn-rm" style="border-radius: var(--radius-md) var(--radius-md) 0 0;" onclick="switchSubTab('rekam-medis')">
+                    📋 2. Rekam Medis (SOAP)
+                  </button>
+                </div>
+
+            <!-- SUBTAB 1: DIAGNOSIS & DIET -->
+            <div id="subtab-diagnosis">
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <div class="card-title">Diagnosis Medis & Rekomendasi Nutrisi</div>
+                    <div class="card-subtitle">Data alergi & tekstur diet akan otomatis disinkronkan ke NutriCare saat pasien rawat inap</div>
+                  </div>
+                  <span id="badge-status-diag" class="badge badge-warning">Draf</span>
+                </div>
+                <div class="card-body">
+                  <form id="form-diagnosis" class="dx-form" onsubmit="event.preventDefault()" novalidate>
+                    <section class="dx-section" aria-labelledby="dx-judul-diagnosis">
+                      <h3 class="dx-section-title" id="dx-judul-diagnosis">Diagnosis</h3>
+                      <div class="dx-grid dx-grid-main">
+                        <div class="dx-field">
+                          <label class="dx-label" for="diag-utama">Diagnosis Utama <span class="required">*</span></label>
+                          <input type="text" id="diag-utama" class="form-control" placeholder="Contoh: Gastroenteritis Akut Dehidrasi Sedang">
+                        </div>
+                        <div class="dx-field">
+                          <label class="dx-label" for="diag-icd10">Kode ICD-10</label>
+                          <input type="text" id="diag-icd10" class="form-control font-mono" placeholder="Contoh: A09.9">
+                        </div>
+                      </div>
+                    </section>
+
+                    <section class="dx-section" aria-labelledby="dx-judul-alergi">
+                      <div>
+                        <h3 class="dx-section-title" id="dx-judul-alergi">Alergi dan pantangan</h3>
+                        <p class="dx-section-desc">Dikirim ke ahli gizi NutriCare saat pasien dirawat inap.</p>
+                      </div>
+                      <div class="dx-grid">
+                        <div class="dx-field" role="radiogroup" aria-labelledby="dx-lbl-alergi">
+                          <span class="dx-label" id="dx-lbl-alergi">Riwayat alergi <span class="required">*</span></span>
+                          <div class="dx-seg dx-seg-alert">
+                            <label><input type="radio" name="diag-status-alergi" value="Belum diketahui" checked onchange="toggleAlergiInput()"><span>Belum diketahui</span></label>
+                            <label><input type="radio" name="diag-status-alergi" value="Tidak ada" onchange="toggleAlergiInput()"><span>Tidak ada</span></label>
+                            <label><input type="radio" name="diag-status-alergi" value="Ada" onchange="toggleAlergiInput()"><span>Ada</span></label>
+                          </div>
+                        </div>
+                        <div class="dx-field" id="group-alergi-detail" hidden>
+                          <label class="dx-label" for="diag-alergi-detail">Rincian alergen <span class="required">*</span></label>
+                          <input type="text" id="diag-alergi-detail" class="form-control" placeholder="Contoh: Udang, Kepiting, Penisilin">
+                        </div>
+
+                        <div class="dx-field" role="radiogroup" aria-labelledby="dx-lbl-pantangan">
+                          <span class="dx-label" id="dx-lbl-pantangan">Pantangan diet <span class="required">*</span></span>
+                          <div class="dx-seg">
+                            <label><input type="radio" name="diag-status-pantangan" value="Tidak ada" checked onchange="togglePantanganInput()"><span>Tidak ada</span></label>
+                            <label><input type="radio" name="diag-status-pantangan" value="Ada" onchange="togglePantanganInput()"><span>Ada</span></label>
+                          </div>
+                        </div>
+                        <div class="dx-field" id="group-pantangan-detail" hidden>
+                          <label class="dx-label" for="diag-pantangan-detail">Rincian pantangan <span class="required">*</span></label>
+                          <input type="text" id="diag-pantangan-detail" class="form-control" placeholder="Contoh: Rendah garam, rendah purin, tanpa MSG">
+                        </div>
+                      </div>
+                    </section>
+
+                    <section class="dx-section" aria-labelledby="dx-judul-diet">
+                      <h3 class="dx-section-title" id="dx-judul-diet">Diet pasien</h3>
+                      <div class="dx-field" role="radiogroup" aria-labelledby="dx-lbl-tekstur">
+                        <span class="dx-label" id="dx-lbl-tekstur">Tekstur makanan <span class="required">*</span></span>
+                        <div class="dx-choice">
+                          <label><input type="radio" name="diag-tekstur" value="Biasa"><span class="dx-choice-card"><span class="dx-choice-name">Biasa</span><span class="dx-choice-hint">Nasi biasa dan lauk umum</span></span></label>
+                          <label><input type="radio" name="diag-tekstur" value="Lunak"><span class="dx-choice-card"><span class="dx-choice-name">Lunak</span><span class="dx-choice-hint">Nasi tim, mudah dikunyah</span></span></label>
+                          <label><input type="radio" name="diag-tekstur" value="Bubur"><span class="dx-choice-card"><span class="dx-choice-name">Bubur</span><span class="dx-choice-hint">Bubur halus saring</span></span></label>
+                          <label><input type="radio" name="diag-tekstur" value="Cair"><span class="dx-choice-card"><span class="dx-choice-name">Cair</span><span class="dx-choice-hint">Susu formula klinis atau sup encer</span></span></label>
+                        </div>
+                      </div>
+                      <div class="dx-field">
+                        <label class="dx-label" for="diag-kalori-manual">Kalori manual (kkal/hari)</label>
+                        <input type="number" id="diag-kalori-manual" class="form-control font-mono" min="500" max="5000" placeholder="Kosongkan untuk hitungan otomatis Mifflin-St Jeor">
+                        <span class="dx-hint">Isi manual bila pasien berusia di bawah 18 tahun atau kondisinya khusus.</span>
+                      </div>
+                    </section>
+
+                    <p class="dx-note">Syarat finalisasi: <strong>diagnosis utama terisi</strong>, riwayat alergi bukan "Belum diketahui", dan tekstur makanan dipilih.</p>
+
+                    <div class="dx-actions">
+                      <button type="button" class="btn btn-secondary" onclick="simpanDiagnosisDraf()">Simpan Draf</button>
+                      <button type="button" class="btn btn-primary" onclick="finalkanDiagnosis()">Finalkan Diagnosis</button>
+                    </div>
+
+                    <div style="background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-sm); padding: 0.75rem 1rem; margin-top: 1rem; font-size: 0.8rem; color: var(--slate-700);">
+                      🔒 <strong>Standar F20 / Akreditasi RS:</strong> Untuk finalisasi, diagnosis utama wajib terisi, status alergi bukan "Belum diketahui", dan tekstur makanan harus dipilih.
+                    </div>
+
+                    <div style="display: flex; gap: 0.75rem; justify-content: flex-end; margin-top: 1.5rem;">
+                      <button type="button" class="btn btn-secondary" onclick="simpanDiagnosisDraf()">
+                        💾 Simpan Draf
+                      </button>
+                      <button type="button" class="btn btn-primary" onclick="finalkanDiagnosis()">
+                        🔒 Finalkan Diagnosis
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+
+            <!-- SUBTAB 2: REKAM MEDIS (SOAP) -->
+            <div id="subtab-rekam-medis" style="display: none;">
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <div class="card-title">Rekam Medis Pasien (Permenkes 24/2022)</div>
+                    <div class="card-subtitle">Pencatatan klinis lengkap: Anamnesis, Pemeriksaan Fisik, Penunjang & Rencana Tatalaksana</div>
+                  </div>
+                  <span id="badge-status-rm" class="badge badge-warning">Draf</span>
+                </div>
+                <div class="card-body">
+                  <form id="form-rekam-medis" onsubmit="event.preventDefault()">
+                    <div class="form-group">
+                      <label class="form-label">Anamnesis: Keluhan Utama <span class="required">*</span></label>
+                      <textarea id="rm-keluhan-utama" class="form-control" rows="2" placeholder="Keluhan utama saat pemeriksaan..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                      <label class="form-label">Riwayat Penyakit Sekarang & Dahulu <span class="required">*</span></label>
+                      <textarea id="rm-riwayat" class="form-control" rows="2" placeholder="Riwayat penyakit, pengobatan sebelumnya, faktor risiko..."></textarea>
+                    </div>
+
+                    <div class="form-row">
+                      <div class="form-group">
+                        <label class="form-label">Tekanan Darah (TD)</label>
+                        <input type="text" id="rm-td" class="form-control font-mono" placeholder="120/80 mmHg">
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label">Frekuensi Nadi</label>
+                        <input type="text" id="rm-nadi" class="form-control font-mono" placeholder="80 x/mnt">
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label">Suhu Tubuh</label>
+                        <input type="text" id="rm-suhu" class="form-control font-mono" placeholder="36.5 °C">
+                      </div>
+                    </div>
+
+                    <div class="form-group">
+                      <label class="form-label">Pemeriksaan Fisik Lengkap <span class="required">*</span></label>
+                      <textarea id="rm-fisik" class="form-control" rows="2" placeholder="Hasil inspeksi, auskultasi, palpasi, perkusi..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                      <label class="form-label">Pemeriksaan Penunjang (Laboratorium / Radiologi)</label>
+                      <textarea id="rm-penunjang" class="form-control" rows="2" placeholder="Hasil darah rutin, rontgen thoraks, USG, EKG jika ada..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                      <label class="form-label">Pengobatan & Resep Terapi <span class="required">*</span></label>
+                      <textarea id="rm-pengobatan" class="form-control" rows="2" placeholder="Daftar resep obat, dosis, frekuensi pemberian..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                      <label class="form-label">Rencana Tindak Lanjut <span class="required">*</span></label>
+                      <textarea id="rm-rencana" class="form-control" rows="2" placeholder="Kontrol ulang, edukasi pasien, rujukan..."></textarea>
+                    </div>
+
+                    <div class="form-group" style="background: #fef2f2; border: 1px solid #fecaca; border-radius: var(--radius-sm); padding: 1rem;">
+                      <label class="form-label" style="color: #991b1b; font-weight: 700;">
+                        Indikasi Rawat Inap (F8 / F9)
+                      </label>
+                      <textarea id="rm-indikasi-inap" class="form-control" rows="2" placeholder="Isi alasan klinis rawat inap bila pasien memerlukan perawatan di bangsal/kamar RS. Kosongkan jika pasien rawat jalan."></textarea>
+                      <small style="color: #991b1b; font-size: 0.75rem; display: block; margin-top: 0.35rem;">
+                        ⚡ Bila field ini diisi, setelah sesi diselesaikan, pasien <strong>otomatis diteruskan ke antrean perawat "Menunggu Kamar"</strong> dan masuk ke NutriCare.
+                      </small>
+                    </div>
+
+                    <div style="display: flex; gap: 0.75rem; justify-content: flex-end; margin-top: 1.5rem;">
+                      <button type="button" class="btn btn-secondary" onclick="simpanRekamMedisDraf()">
+                        💾 Simpan Draf
+                      </button>
+                      <button type="button" class="btn btn-primary" onclick="finalkanRekamMedis()">
+                        🔒 Finalkan Rekam Medis
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+                </div> <!-- /.clinical-right-pane -->
+              </div> <!-- /.clinical-split-workspace -->
+            </div> <!-- /#area-pemeriksaan -->
+          </div>
+        </section>
+
+        <!-- ==================== SECTION 3: DATA PASIEN (READ-ONLY) ==================== -->
+        <section id="section-pasien" class="nav-section" style="display: none;">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Master Data Pasien (Read-Only)</div>
+                <div class="card-subtitle">Akses dokter sesuai kewenangan klinis (tanpa penambahan/pengubahan data pendaftaran)</div>
+              </div>
+              <input type="text" id="cari-pasien-dokter" class="form-control" placeholder="Cari No. RM atau nama..." style="max-width: 260px;" oninput="filterPasienDokter(this.value)">
+            </div>
+            <div class="card-body" style="padding: 0;">
+              <div class="table-container">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th style="width: 140px;">No. RM</th>
+                      <th>Nama Lengkap</th>
+                      <th style="width: 120px;">Jenis Kelamin</th>
+                      <th style="width: 150px;">Tanggal Lahir</th>
+                      <th style="width: 140px;">No. Telepon</th>
+                      <th>Alamat Tinggal</th>
+                      <th style="width: 120px; text-align: right;">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="master-pasien-dokter-body">
+                    <tr><td colspan="7" style="text-align: center; color: var(--slate-500); padding: 2.5rem;">Memuat daftar pasien...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SECTION 4: CETAK RESUME MEDIS ==================== -->
+        <section id="section-cetak-rm" class="nav-section" style="display: none;">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Cetak Lembar Resume Medis Profesional A4 (Permenkes 24/2022)</div>
+                <div class="card-subtitle">Pratinjau dokumen resmi rekam medis dengan kop fasilitas, ringkasan klinis & legalitas tanda tangan dokter</div>
+              </div>
+              <button class="btn btn-primary" onclick="window.print()">
+                🖨️ Cetak ke PDF / Printer (A4)
+              </button>
+            </div>
+            <div class="card-body">
+              <div id="print-preview-container" style="background: white; border: 1px solid var(--slate-300); border-radius: var(--radius-sm); padding: 2rem; max-width: 800px; margin: 0 auto; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
+                <!-- Header Kop Surat -->
+                <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid var(--slate-900); padding-bottom: 1rem; margin-bottom: 1.5rem;">
+                  <div style="display: flex; align-items: center; gap: 1rem;">
+                    <img src="/favicon.ico" alt="Logo Rumah Sakit Nadi" width="48" height="48" style="border-radius: 8px;">
+                    <div>
+                      <h2 style="font-size: 1.25rem; font-weight: 800; color: #0c192c; margin: 0; letter-spacing: -0.5px;">RUMAH SAKIT UMUM DAERAH NADI</h2>
+                      <p style="font-size: 0.75rem; color: #64748b; margin: 0.1rem 0 0 0;">Jl. Pelayanan Kesehatan No. 101 | Telp: (021) 789-0123 | Surat Izin Operasional Kemenkes RI</p>
+                    </div>
+                  </div>
+                  <div style="text-align: right; font-size: 0.75rem; color: #64748b;">
+                    <div>No. Dokumen: <strong class="font-mono">RM-A4-RESUME</strong></div>
+                    <div>Klasifikasi: <strong>RAHASIA MEDIS</strong></div>
+                  </div>
+                </div>
+
+                <div style="text-align: center; margin-bottom: 1.5rem;">
+                  <h3 style="font-size: 1.15rem; font-weight: 800; text-decoration: underline; color: #0f172a; margin: 0;">RINGKASAN REKAM MEDIS & RESEP PASIEN</h3>
+                  <p style="font-size: 0.8rem; color: #475569; margin-top: 0.2rem;">Kunjungan Pelayanan Rawat Jalan / Inap Poliklinik</p>
+                </div>
+
+                <!-- I. Identitas Pasien -->
+                <div style="margin-bottom: 1.25rem;">
+                  <div style="font-weight: 700; font-size: 0.85rem; color: #0c192c; background: #f1f5f9; padding: 0.35rem 0.5rem; border-left: 3px solid #0c192c; margin-bottom: 0.5rem;">
+                    I. IDENTITAS PASIEN
+                  </div>
+                  <div style="display: grid; grid-template-columns: 180px 1fr 180px 1fr; gap: 0.4rem 0.75rem; font-size: 0.85rem;">
+                    <div style="color: #64748b;">Nomor Rekam Medis</div><div>: <strong class="font-mono" id="prev-rm">-</strong></div>
+                    <div style="color: #64748b;">Tanggal Pemeriksaan</div><div>: <span id="prev-tanggal">-</span></div>
+                    <div style="color: #64748b;">Nama Lengkap Pasien</div><div>: <strong id="prev-nama">-</strong></div>
+                    <div style="color: #64748b;">Dokter Pemeriksa</div><div>: <strong id="prev-dokter">-</strong></div>
+                    <div style="color: #64748b;">Jenis Kelamin / Usia</div><div>: <span id="prev-jk-usia">-</span></div>
+                    <div style="color: #64748b;">Status Pelayanan</div><div>: <span id="prev-status-rawat">-</span></div>
+                  </div>
+                </div>
+
+                <!-- II. Pemeriksaan Klinis & Fisik -->
+                <div style="margin-bottom: 1.25rem;">
+                  <div style="font-weight: 700; font-size: 0.85rem; color: #0c192c; background: #f1f5f9; padding: 0.35rem 0.5rem; border-left: 3px solid #0c192c; margin-bottom: 0.5rem;">
+                    II. ANAMNESIS & PEMERIKSAAN FISIK
+                  </div>
+                  <div style="display: grid; grid-template-columns: 180px 1fr; gap: 0.4rem 0.75rem; font-size: 0.85rem;">
+                    <div style="color: #64748b;">Keluhan Utama</div><div>: <span id="prev-keluhan">-</span></div>
+                    <div style="color: #64748b;">Riwayat Penyakit</div><div>: <span id="prev-riwayat">-</span></div>
+                    <div style="color: #64748b;">Tanda Vital</div><div>: <strong class="font-mono" id="prev-vital">-</strong></div>
+                    <div style="color: #64748b;">Pemeriksaan Fisik</div><div>: <span id="prev-fisik">-</span></div>
+                    <div style="color: #64748b;">Pemeriksaan Penunjang</div><div>: <span id="prev-penunjang">-</span></div>
+                  </div>
+                </div>
+
+                <!-- III. Diagnosis & Nutrisi -->
+                <div style="margin-bottom: 1.25rem;">
+                  <div style="font-weight: 700; font-size: 0.85rem; color: #0c192c; background: #f1f5f9; padding: 0.35rem 0.5rem; border-left: 3px solid #0c192c; margin-bottom: 0.5rem;">
+                    III. DIAGNOSIS KERJA & REKOMENDASI GIZI KLINIS
+                  </div>
+                  <div style="display: grid; grid-template-columns: 180px 1fr; gap: 0.4rem 0.75rem; font-size: 0.85rem;">
+                    <div style="color: #64748b;">Diagnosis Utama</div><div>: <strong style="color: #0c192c;" id="prev-diag">-</strong> <span class="font-mono" id="prev-icd"></span></div>
+                    <div style="color: #64748b;">Riwayat Alergi</div><div>: <span id="prev-alergi">-</span></div>
+                    <div style="color: #64748b;">Pantangan Diet</div><div>: <span id="prev-pantangan">-</span></div>
+                    <div style="color: #64748b;">Tekstur Makanan</div><div>: <strong id="prev-tekstur">-</strong></div>
+                  </div>
+                </div>
+
+                <!-- IV. Pengobatan & Tindak Lanjut -->
+                <div style="margin-bottom: 2rem;">
+                  <div style="font-weight: 700; font-size: 0.85rem; color: #0c192c; background: #f1f5f9; padding: 0.35rem 0.5rem; border-left: 3px solid #0c192c; margin-bottom: 0.5rem;">
+                    IV. TERAPI PENGOBATAN & TINDAK LANJUT
+                  </div>
+                  <div style="display: grid; grid-template-columns: 180px 1fr; gap: 0.4rem 0.75rem; font-size: 0.85rem;">
+                    <div style="color: #64748b;">Pengobatan / Terapi</div><div>: <span id="prev-pengobatan">-</span></div>
+                    <div style="color: #64748b;">Rencana Tindak Lanjut</div><div>: <span id="prev-rencana">-</span></div>
+                    <div style="color: #64748b;">Indikasi Rawat Inap</div><div>: <span id="prev-inap">-</span></div>
+                  </div>
+                </div>
+
+                <!-- Legalitas Tanda Tangan -->
+                <div style="display: flex; justify-content: space-between; margin-top: 2rem; font-size: 0.85rem;">
+                  <div style="text-align: center; width: 220px;">
+                    <p>Pasien / Keluarga Pasien</p>
+                    <div style="height: 60px;"></div>
+                    <p style="border-top: 1px dotted #94a3b8; padding-top: 0.25rem;">( .................................... )</p>
+                  </div>
+                  <div style="text-align: center; width: 240px;">
+                    <p>Dokter Pemeriksa,</p>
+                    <div style="height: 60px;"></div>
+                    <p style="border-top: 1px solid #0f172a; padding-top: 0.25rem; font-weight: 700;" id="prev-sign-dokter">dr. Hendra Setiawan</p>
+                    <p style="font-size: 0.75rem; color: #64748b;">SIP: 446/1209/DS/2024</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SECTION 5: JADWAL & BOOKING ==================== -->
+        <section id="section-jadwal" class="nav-section" style="display: none;">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Jadwal Praktik & Daftar Janji Temu Dokter</div>
+                <div class="card-subtitle">Pengaturan jadwal praktik mingguan dan riwayat pemesanan slot konsultasi</div>
+              </div>
+            </div>
+            <div class="card-body" style="padding: 0;">
+              <div class="table-container">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th style="width: 100px;">Hari</th>
+                      <th style="width: 160px;">Jam Praktik</th>
+                      <th style="width: 140px;">Durasi per Slot</th>
+                      <th>Status Praktik</th>
+                    </tr>
+                  </thead>
+                  <tbody id="jadwal-dokter-body">
+                    <tr><td colspan="4" style="text-align: center; color: var(--slate-500); padding: 2rem;">Memuat jadwal praktik dokter...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SECTION 6: PROFIL ==================== -->
+        <section id="section-profil" class="nav-section" style="display: none;">
+          <div class="card" style="max-width: 640px;">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Informasi Akun</div>
+                <div class="card-subtitle">Akun yang sedang masuk di perangkat ini</div>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="form-group">
+                <label class="form-label" for="profil-nama">Nama</label>
+                <input type="text" id="profil-nama" class="form-control" readonly>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="profil-peran">Peran</label>
+                <input type="text" id="profil-peran" class="form-control" readonly>
+              </div>
+              <div class="alert alert-info" role="note">Data akun hanya dapat diubah oleh administrator sistem.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SECTION 7: PENGATURAN ==================== -->
+        <section id="section-pengaturan" class="nav-section" style="display: none;">
+          <div class="card" style="max-width: 640px;">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Tampilan</div>
+                <div class="card-subtitle">Disimpan di browser ini</div>
+              </div>
+            </div>
+            <div class="card-body">
+              <label class="setting-row" for="pref-ciut">
+                <span>
+                  <span class="setting-name">Ciutkan menu samping saat halaman dibuka</span>
+                  <span class="setting-hint">Menu tampil sebagai rail ikon di layar lebar.</span>
+                </span>
+                <input type="checkbox" id="pref-ciut">
+              </label>
+            </div>
+          </div>
+          <div class="card" style="max-width: 640px;">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Notifikasi</div>
+                <div class="card-subtitle">Segera hadir. Pengaturan muncul di sini setelah fitur notifikasi tersedia.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/dokter.js"></script>
+  <script src="/js/shell.js"></script>
+</body>
+</html>

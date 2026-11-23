@@ -1,0 +1,7 @@
+{
+  "outputDirectory": "public",
+  "buildCommand": "cd server && npm ci --include=dev && npm run build:api",
+  "cleanUrls": true,
+  "rewrites": [{ "source": "/api/(.*)", "destination": "/api" }],
+  "functions": { "api/index.ts": { "maxDuration": 30 } }
+}

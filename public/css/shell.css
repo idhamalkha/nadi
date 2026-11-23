@@ -1,0 +1,427 @@
+/* NADI app shell: sidebar, topbar, KPI cards. Loaded after style.css, so it wins by order.
+   Design Read: shell aplikasi klinis untuk perawat dan dokter, navy tenang di atas permukaan terang, ENERGY 2 / RHYTHM 1 / MOTION 1.
+   Motion: one 180ms width transition on collapse, off under prefers-reduced-motion. */
+
+:root {
+  --sidebar-w-collapsed: 76px;
+  --float-gap: 12px;
+  --sky-300: #7dd3fc;
+}
+
+/* Base accessibility (R-32, R-39) */
+button, a[href], select, summary, label[for] { cursor: pointer; }
+button:disabled, select:disabled, .btn:disabled { cursor: not-allowed; opacity: 0.6; }
+.btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.form-control:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+
+/* Sidebar */
+/* Floating glass sidebar. Purpose: the shell is the one elevated layer above the page, so it is inset,
+   rounded and translucent (owner request, glass limited to this one element per R-10).
+   Opacity 0.84 to 0.88 keeps slate-300 text near 5.9:1 (estimated, not measured) even over the lightest backdrop, above the AA 4.5:1 floor (R-25). */
+body {
+  background: linear-gradient(160deg, #bae6fd 0%, #e0f2fe 38%, var(--slate-300) 100%) fixed;
+}
+.sidebar {
+  top: var(--float-gap);
+  bottom: var(--float-gap);
+  left: var(--float-gap);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(19, 36, 61, 0.84) 0%, rgba(8, 16, 30, 0.88) 100%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: 0 12px 32px rgba(8, 16, 30, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: width 0.18s ease;
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .sidebar { background: var(--navy-900); }
+}
+/* Main glass panel. Purpose: one large translucent surface holds the page, and the components sit inside it as
+   smaller glass pieces (owner request). This is the second and last backdrop-filter element (R-10);
+   inner components use translucent white fills with no blur. */
+.main-content {
+  margin: var(--float-gap);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.5);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .main-content { background: rgba(255, 255, 255, 0.92); }
+}
+@media (min-width: 901px) {
+  .main-content { margin-left: calc(var(--sidebar-w) + var(--float-gap) * 2); }
+}
+
+/* Glass components inside the panel. Fill is white at 0.7 so slate-900 and slate-600 text stay above AA (R-25). */
+.main-content .card,
+.main-content .kpi-stat,
+.main-content .kpi-card,
+.main-content .clinical-patient-banner {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+.main-content .clinical-patient-banner { border-left: 5px solid var(--primary); }
+.main-content .kpi-lead { background: rgba(224, 242, 254, 0.78); border-color: rgba(125, 211, 252, 0.7); }
+.main-content .card-header { background: transparent; border-bottom: 1px solid rgba(148, 163, 184, 0.3); }
+.main-content .data-table th { background: rgba(241, 245, 249, 0.7); }
+.main-content .data-table tr:hover { background: rgba(255, 255, 255, 0.6); }
+.main-content .modal-footer { background: transparent; }
+.main-content { transition: margin-left 0.18s ease; }
+.sidebar-header { padding: 1.25rem 1.25rem 0.75rem; border-bottom: 0; }
+.brand-logo-mark { width: 40px; height: 40px; border-radius: 10px; }
+.brand-title, .brand-sub { display: block; }
+.brand-sub { margin-top: 2px; }
+.sidebar-date { background: none; border-bottom: 0; padding: 0.25rem 1.25rem 0.75rem; }
+.sidebar-nav { display: flex; flex-direction: column; gap: 2px; padding: 0.5rem 0.75rem 1rem; }
+.nav-group-title {
+  padding: 1.1rem 0.75rem 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--slate-300);
+}
+.nav-group-title:first-child { padding-top: 0.25rem; }
+
+.nav-item, .nav-collapse {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.4rem 0.6rem;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: none;
+  color: var(--slate-300);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-align: left;
+  text-decoration: none;
+  position: relative;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.nav-item:hover, .nav-collapse:hover {
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+.nav-item:active, .nav-collapse:active { background: rgba(255, 255, 255, 0.1); }
+.nav-item:focus-visible, .nav-collapse:focus-visible { outline: 2px solid var(--sky-300); outline-offset: -2px; }
+.nav-item.active {
+  background: linear-gradient(180deg, rgba(3, 105, 161, 0.78) 0%, rgba(3, 105, 161, 0.58) 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  font-weight: 600;
+}
+.nav-item.active:hover { background: linear-gradient(180deg, rgba(7, 89, 133, 0.88) 0%, rgba(7, 89, 133, 0.7) 100%); }
+.nav-item-content { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+.nav-item svg, .nav-collapse svg {
+  width: 32px;
+  height: 32px;
+  padding: 7px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.05);
+  opacity: 1;
+  flex-shrink: 0;
+}
+.nav-item.active svg { background: rgba(255, 255, 255, 0.2); stroke: #ffffff; }
+.nav-counter {
+  min-width: 1.5rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.nav-counter.alert { background: var(--pulse-crimson); }
+
+.sidebar-footer { padding: 0.75rem; background: none; border-top: 1px solid var(--navy-800); }
+.user-profile-card { padding: 0.5rem; border-radius: var(--radius-lg); background: rgba(255, 255, 255, 0.04); }
+.sidebar > .nav-collapse { width: auto; margin: 0.5rem 0.75rem 0.75rem; }
+
+/* Topbar */
+.topbar {
+  gap: 1rem;
+  padding: 0 1.5rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 20px 20px 0 0;
+  background: rgba(255, 255, 255, 0.9);
+}
+.topbar-actions { display: flex; align-items: center; gap: 0.75rem; }
+.breadcrumb-trail { font-size: 0.8rem; color: var(--slate-600); }
+.page-title { font-size: 1.5rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; color: var(--navy-900); }
+
+/* Page head: title and page-level status live in the content, not the topbar. */
+.page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  margin-bottom: 1.5rem;
+}
+.page-head-meta { display: flex; align-items: center; gap: 1rem; }
+.page-head .system-clock { text-align: right; }
+.clinic-status-badge { border-radius: var(--radius-md); }
+.clinic-status-badge .status-dot { display: none; }
+.nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-left: -0.5rem;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--slate-800);
+}
+.nav-toggle:hover { background: var(--slate-100); }
+.nav-toggle:focus-visible { outline: 2px solid var(--primary); outline-offset: 0; }
+.nav-toggle svg { width: 22px; height: 22px; }
+.shell-scrim { display: none; }
+
+/* Account menu in the topbar. Purpose: profile and logout leave the sidebar so the rail only holds destinations.
+   The panel is the one elevated surface in the topbar, so it alone carries a shadow (R-12). */
+.user-menu { position: relative; }
+.user-menu-trigger {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 0.3rem 0.6rem 0.3rem 0.4rem;
+  border: 1px solid var(--slate-300);
+  border-radius: var(--radius-lg);
+  background: #ffffff;
+  color: var(--slate-900);
+  font: inherit;
+  text-align: left;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.user-menu-trigger:hover { border-color: var(--primary); background: var(--slate-50); }
+.user-menu-trigger:active { background: var(--slate-100); }
+.user-menu-trigger:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.user-menu-trigger[aria-expanded="true"] { border-color: var(--primary); }
+.user-menu-trigger .user-avatar {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  background: var(--primary-subtle);
+  color: var(--primary-text);
+  border: 0;
+  border-radius: 50%;
+  font-size: 0.75rem;
+}
+.user-menu-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
+.user-menu-text .user-name { max-width: 160px; font-size: 0.8rem; font-weight: 600; color: var(--slate-900); }
+.user-menu-role { font-size: 0.7rem; color: var(--slate-600); white-space: nowrap; }
+.user-menu-chevron { width: 16px; height: 16px; flex-shrink: 0; color: var(--slate-600); transition: transform 0.15s ease; }
+.user-menu-trigger[aria-expanded="true"] .user-menu-chevron { transform: rotate(180deg); }
+.user-menu-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 120;
+  min-width: 200px;
+  padding: 0.4rem;
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-lg);
+  background: #ffffff;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+}
+.user-menu-panel[hidden] { display: none; }
+.user-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.4rem 0.7rem;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--danger-text);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: left;
+}
+.user-menu-item svg { width: 18px; height: 18px; flex-shrink: 0; }
+.user-menu-item:hover { background: var(--danger-subtle); }
+.user-menu-item:active { background: #fecaca; }
+.user-menu-item:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+.user-menu-item-plain { color: var(--slate-800); }
+.user-menu-item-plain:hover { background: var(--slate-100); }
+.user-menu-item-plain:active { background: var(--slate-200); }
+.user-menu-sep { height: 1px; margin: 0.3rem 0.4rem; background: var(--slate-200); }
+
+/* Notification bell: disabled until the notification feature exists (R-26: labelled, not a dead control). */
+.topbar-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--slate-300);
+  border-radius: var(--radius-lg);
+  background: #ffffff;
+  color: var(--slate-700);
+}
+.topbar-icon-btn svg { width: 20px; height: 20px; }
+.topbar-icon-btn:disabled { background: var(--slate-100); color: var(--slate-500); opacity: 1; cursor: not-allowed; }
+
+/* Settings rows */
+.setting-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; cursor: pointer; }
+.setting-name { display: block; font-size: 0.875rem; font-weight: 600; color: var(--slate-900); }
+.setting-hint { display: block; margin-top: 2px; font-size: 0.78rem; color: var(--slate-600); }
+.setting-row input[type="checkbox"] { width: 20px; height: 20px; flex-shrink: 0; accent-color: var(--primary); cursor: pointer; }
+.setting-row input[type="checkbox"]:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+/* KPI cards: one dominant number per card, the lead card carries the only accent */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+.kpi-stat, .kpi-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 1.4rem;
+  background: #ffffff;
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-lg);
+  box-shadow: none;
+}
+.kpi-label { margin: 0 0 0.6rem; font-size: 0.8rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--slate-600); }
+.kpi-value {
+  font-family: inherit;
+  font-size: 2.25rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--navy-900);
+}
+.kpi-desc { margin-top: auto; padding-top: 0.75rem; font-size: 0.78rem; color: var(--slate-600); }
+.kpi-lead { background: #f0f9ff; border-color: #bae6fd; }
+.kpi-lead .kpi-value { font-size: 3rem; color: var(--primary-text); }
+
+@media (max-width: 1100px) {
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpi-lead { grid-column: 1 / -1; }
+}
+@media (max-width: 520px) {
+  .kpi-grid { grid-template-columns: minmax(0, 1fr); }
+  .kpi-lead .kpi-value { font-size: 2.5rem; }
+}
+
+/* Collapsed icon rail, desktop only */
+@media (min-width: 901px) {
+  .app-shell.is-collapsed .sidebar { width: var(--sidebar-w-collapsed); }
+  .app-shell.is-collapsed .main-content { margin-left: calc(var(--sidebar-w-collapsed) + var(--float-gap) * 2); }
+  .is-collapsed .sidebar-header { display: flex; justify-content: center; padding: 1.25rem 0 0.75rem; }
+  .is-collapsed .brand-link { justify-content: center; }
+  .is-collapsed .brand-link > :not(.brand-logo-mark),
+  .is-collapsed .sidebar-date,
+  .is-collapsed .user-info,
+  .is-collapsed .nav-collapse span { display: none; }
+  .is-collapsed .nav-group-title {
+    height: 1px;
+    margin: 0.6rem 0.9rem;
+    padding: 0;
+    overflow: hidden;
+    font-size: 0;
+    background: var(--navy-800);
+  }
+  .is-collapsed .nav-item, .is-collapsed .nav-collapse { justify-content: center; padding: 0.4rem 0; }
+  .is-collapsed .nav-item-content { gap: 0; font-size: 0; }
+  .is-collapsed .nav-counter {
+    position: absolute;
+    top: 2px;
+    right: 4px;
+    min-width: 1.1rem;
+    padding: 0 0.3rem;
+    font-size: 0.65rem;
+  }
+  .is-collapsed .sidebar .user-profile-card { justify-content: center; padding-inline: 0 !important; }
+  .is-collapsed .sidebar-footer .btn { font-size: 0; padding: 0.5rem; }
+  .is-collapsed .nav-collapse svg { transform: scaleX(-1); }
+
+  /* Rail tooltip: shows the label that the collapsed row hides. Reads data-label set in shell.js. */
+  .is-collapsed .sidebar-nav { overflow: visible; }
+  .is-collapsed .nav-item::after {
+    content: attr(data-label);
+    position: absolute;
+    left: calc(100% + 14px);
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 0.45rem 0.8rem;
+    border-radius: var(--radius-md);
+    background: var(--navy-700);
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(8, 16, 30, 0.35);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    z-index: 200;
+  }
+  .is-collapsed .nav-item:hover::after,
+  .is-collapsed .nav-item:focus-visible::after { opacity: 1; visibility: visible; }
+}
+
+/* Drawer on phones and small tablets */
+@media (max-width: 900px) {
+  .sidebar {
+    position: fixed;
+    z-index: 150;
+    width: min(86vw, 300px);
+    transform: translateX(calc(-100% - var(--float-gap) * 2));
+    visibility: hidden;
+    transition: transform 0.2s ease, visibility 0s linear 0.2s;
+  }
+  .app-shell.is-nav-open .sidebar { transform: none; visibility: visible; transition-delay: 0s; }
+  .app-shell.is-nav-open .shell-scrim { display: block; position: fixed; inset: 0; z-index: 140; background: rgba(8, 16, 30, 0.55); }
+  .nav-toggle { display: inline-flex; }
+  .sidebar > .nav-collapse { display: none; }
+  .main-content { margin: var(--float-gap); border-radius: 16px; }
+  .topbar { border-radius: 16px 16px 0 0; }
+  .topbar { justify-content: flex-start; padding: 0 1rem; }
+  .topbar-actions { margin-left: auto; }
+  .topbar-left { min-width: 0; }
+}
+@media (max-width: 640px) {
+  .breadcrumb-trail, .clock-date { display: none; }
+  .page-title { font-size: 1.25rem; }
+  .user-menu-text, .user-menu-chevron { display: none; }
+  .user-menu-trigger { padding: 0.3rem; }
+}
+
+@media print {
+  .main-content {
+    border: 0;
+    border-radius: 0;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar, .main-content, .nav-item, .nav-collapse, .user-menu-trigger, .user-menu-chevron { transition: none; }
+}
