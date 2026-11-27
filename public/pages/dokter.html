@@ -593,11 +593,14 @@
                 <div class="card-title">Rekam Medis</div>
                 <div class="card-subtitle">Daftar pasien beserta akses cetak resume medis</div>
               </div>
-              <input type="text" id="cari-pasien-dokter" class="form-control" placeholder="Cari No. RM atau nama..." style="max-width: 260px;" oninput="filterPasienDokter(this.value)">
+              <div class="rm-search">
+                <label class="visually-hidden" for="cari-pasien-dokter">Cari pasien</label>
+                <input type="search" id="cari-pasien-dokter" class="form-control" placeholder="Cari No. RM atau nama" oninput="filterPasienDokter(this.value)">
+              </div>
             </div>
             <div class="card-body" style="padding: 0;">
               <div class="table-container">
-                <table class="data-table">
+                <table class="data-table rm-table">
                   <thead>
                     <tr>
                       <th style="width: 140px;">No. RM</th>
