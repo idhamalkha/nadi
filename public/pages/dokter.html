@@ -59,7 +59,7 @@
             <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
             <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
           </svg>
-          Data Pasien (Read-Only)
+          Rekam Medis
           </div>
         </button>
         <button type="button" class="nav-item" onclick="switchNav('cetak-rm')">
@@ -219,7 +219,7 @@
                 <div class="card-subtitle">Diurutkan berdasarkan slot waktu. Pasien yang sudah selesai diperiksa tidak ditampilkan di sini.</div>
               </div>
               <button class="btn btn-secondary btn-sm" onclick="muatAntreanDokter()">
-                🔄 Muat Ulang
+                Muat Ulang
               </button>
             </div>
             <div class="card-body" style="padding: 0;">
@@ -406,10 +406,10 @@
                 <!-- TABS PEMERIKSAAN -->
                 <div style="display: flex; gap: 0.5rem; border-bottom: 2px solid var(--slate-200); margin-bottom: 1.25rem;">
                   <button class="btn btn-secondary" id="tab-btn-diag" style="border-bottom: 2px solid var(--primary); border-radius: var(--radius-md) var(--radius-md) 0 0;" onclick="switchSubTab('diagnosis')">
-                    🩺 1. Diagnosis Medis & Nutrisi
+                    1. Diagnosis Medis & Nutrisi
                   </button>
                   <button class="btn btn-secondary" id="tab-btn-rm" style="border-radius: var(--radius-md) var(--radius-md) 0 0;" onclick="switchSubTab('rekam-medis')">
-                    📋 2. Rekam Medis (SOAP)
+                    2. Rekam Medis (SOAP)
                   </button>
                 </div>
 
@@ -583,7 +583,6 @@
                 </div> <!-- /.clinical-right-pane -->
               </div> <!-- /.clinical-split-workspace -->
             </div> <!-- /#area-pemeriksaan -->
-          </div>
         </section>
 
         <!-- ==================== SECTION 3: DATA PASIEN (READ-ONLY) ==================== -->
@@ -591,8 +590,8 @@
           <div class="card">
             <div class="card-header">
               <div>
-                <div class="card-title">Master Data Pasien (Read-Only)</div>
-                <div class="card-subtitle">Akses dokter sesuai kewenangan klinis (tanpa penambahan/pengubahan data pendaftaran)</div>
+                <div class="card-title">Rekam Medis</div>
+                <div class="card-subtitle">Daftar pasien beserta akses cetak resume medis</div>
               </div>
               <input type="text" id="cari-pasien-dokter" class="form-control" placeholder="Cari No. RM atau nama..." style="max-width: 260px;" oninput="filterPasienDokter(this.value)">
             </div>

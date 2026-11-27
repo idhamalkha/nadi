@@ -73,7 +73,9 @@ body {
 .main-content .modal-footer { background: transparent; }
 .main-content { transition: margin-left 0.18s ease; }
 .sidebar-header { padding: 1.25rem 1.25rem 0.75rem; border-bottom: 0; }
-.brand-logo-mark { width: 40px; height: 40px; border-radius: 10px; }
+/* Logo memakai favicon.ico apa adanya, jadi kotak navy dan garis tepi bawaan logo SVG lama dilepas. */
+.brand-logo-mark { width: 40px; height: 40px; border: 0; border-radius: 10px; background: none; }
+.brand-logo-mark img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .brand-title, .brand-sub { display: block; }
 .brand-sub { margin-top: 2px; }
 .sidebar-date { background: none; border-bottom: 0; padding: 0.25rem 1.25rem 0.75rem; }

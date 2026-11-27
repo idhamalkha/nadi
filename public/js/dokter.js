@@ -38,7 +38,7 @@ function mulaiLiveClock() {
 const sectionMeta = {
   'dashboard': { title: 'Dashboard Antrean Dokter', breadcrumb: 'Dashboard Antrean' },
   'pemeriksaan': { title: 'Pemeriksaan Klinis (SOAP) & Diagnosis', breadcrumb: 'Diagnosis & Rekam Medis' },
-  'pasien': { title: 'Master Data Pasien (Read-Only)', breadcrumb: 'Data Pasien' },
+  'pasien': { title: 'Rekam Medis', breadcrumb: 'Rekam Medis' },
   'cetak-rm': { title: 'Akses Cetak Resume Medis A4', breadcrumb: 'Cetak Resume Medis' },
   'jadwal': { title: 'Jadwal Praktik & Booking Dokter', breadcrumb: 'Jadwal Praktik' },
   'profil': { title: 'Profil Saya', breadcrumb: 'Profil' },
@@ -222,7 +222,7 @@ function updateDokterKPI(list) {
 }
 
 // ==================== PROSES PEMERIKSAAN ====================
-async function pilihPasien(kunjunganId) {
+async function pilihPasien(kunjunganId, tanpaMulai) {
   clearAlert('main-alert');
   try {
     kunjunganAktif = await API.get('/api/kunjungan/' + kunjunganId);
@@ -297,7 +297,7 @@ async function pilihPasien(kunjunganId) {
     statusBadge.className = 'badge ' + getBadgeClass(kunjunganAktif.status);
 
     // Jika status masih Terdaftar, otomatis mulai sesi (Dalam Pemeriksaan)
-    if (kunjunganAktif.status === 'Terdaftar') {
+    if (kunjunganAktif.status === 'Terdaftar' && !tanpaMulai) {
       await API.patch('/api/kunjungan/' + kunjunganId + '/mulai', {});
       kunjunganAktif.status = 'Dalam Pemeriksaan';
       statusBadge.innerText = 'Dalam Pemeriksaan';
@@ -543,9 +543,7 @@ function renderMasterPasienDokter(list) {
         <td>${p.telepon || '-'}</td>
         <td style="font-size: 0.8rem; color: var(--slate-600);">${p.alamat || '-'}</td>
         <td style="text-align: right;">
-          <button class="btn btn-secondary btn-sm" onclick="lihatRiwayatPasien('${p.id}', '${p.rm}', '${p.nama}')">
-            📋 Riwayat
-          </button>
+          <button class="btn btn-secondary btn-sm" onclick="cetakResumePasien('${p.id}')">Cetak Resume</button>
         </td>
       </tr>
     `;
@@ -565,14 +563,15 @@ function filterPasienDokter(query) {
   renderMasterPasienDokter(filtered);
 }
 
-function lihatRiwayatPasien(id, rm, nama) {
-  // Filter kunjungan milik pasien ini
-  const pasienKunjungan = semuaKunjungan.find(k => k.pasien_rm === rm || k.pasien_id === id);
-  if (pasienKunjungan) {
-    pilihPasien(pasienKunjungan.id);
-  } else {
-    alert(`Pasien ${nama} (${rm}) belum memiliki kunjungan aktif hari ini.`);
+function cetakResumePasien(id) {
+  const pasien = semuaPasien.find((p) => String(p.id) === String(id));
+  const kunjungan = semuaKunjungan.find((k) => String(k.pasien_id) === String(id));
+  if (!kunjungan) {
+    showAlert('main-alert', 'Pasien ' + (pasien ? pasien.nama : '') + ' belum memiliki kunjungan hari ini, jadi resume medis belum bisa dicetak.');
+    return;
   }
+  // Muat data klinis tanpa memulai sesi pemeriksaan, lalu buka menu cetak.
+  pilihPasien(kunjungan.id, true).then(() => cetakResumeMedis());
 }
 
 // ==================== CETAK RESUME MEDIS A4 ====================
